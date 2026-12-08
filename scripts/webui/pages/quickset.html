@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="renderer" content="webkit">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Tenda Wizard</title>
+<link rel="shortcut icon" href="./favicon.ico">
+<link rel="stylesheet" href="./css/reasyui.css?8de101205c57c6e7dc1114ee5466143b?t=20177141617">
+<link rel="stylesheet" href="./css/style.css?4757ea6d48a0e7c572b2435766d147ea">
+<link rel="stylesheet" href="./css/quickset.css?18de752d4fa77f995d3d55b1592ed8a3?t=20177141617">
+<link rel="stylesheet" href="./css/theme.css?41818435648fc49166109662596c49ed">
+<script src="js/libs/custom.js?3587a084101bf2bf54856664b6e1a7bd"></script>
+<script src="js/libs/macro_config.js?e1a16ee4c2bf5581c863f100fc4e2d7f"></script>
+<script src="./lang/b28n.js?78c8317e384201e772547eefdca277a8?t=20177141617"></script>
+</head>
+<body class="router-canvas-bg f6-quick-body">
+<noscript><div id="testJs" class="test-tips"><p>Error! The browser does not support JavaScript.</p><p>Please enable JavaScript or try another browser compatible with JavaScript to experience more features of the device.</p></div></noscript>
+<div id="main_content">
+  <section class="container container-notinport container-fluid none f6-quick-wrap" id="normalSet">
+    <header class="none"><img name="logo" class="img-responsive"><div class="logo-text">You can access the internet after completing settings on this page.</div></header>
+    <article class="quickSet box-shadow f6-quick-card" id="quickSetWrap">
+      <div class="f6-card-head" style="border-bottom:1px solid var(--f6-line);padding-bottom:14px;margin-bottom:14px">
+        <div>
+          <div class="f6-sec-title"><span class="f6-accent-bar"></span><h2 style="font-size:17px">Tenda F6 Quick Setup Wizard</h2></div>
+          <p class="f6-sec-sub f6-mono">/goform/getWizard &rarr; /goform/setWizard</p>
+        </div>
+        <span class="f6-chip f6-mono">V5</span>
+      </div>
+      <form class="form-horizontal f6-stack-sm">
+        <div class="net-status f6-sub-tile" style="justify-content:center;gap:10px">
+          <img id="loading" class="img-loading" alt="Loading..." src="img/loading.gif">
+          <span>Detecting your internet connection type...</span>
+        </div>
+
+        <div class="f6-stack-sm">
+          <div class="f6-sec-title"><span class="f6-accent-bar"></span><h2>Internet</h2></div>
+          <div class="f6-hidden-radios">
+            <input type="radio" id="adsl" name="wanType" value="pppoe">
+            <input type="radio" id="dhcp" name="wanType" value="dhcp">
+            <input type="radio" id="static" name="wanType" value="static">
+          </div>
+          <div class="f6-seg" data-radio-group="wanType">
+            <button type="button" class="f6-seg-btn" data-radio-val="pppoe">PPPoE</button>
+            <button type="button" class="f6-seg-btn" data-radio-val="dhcp">DHCP</button>
+            <button type="button" class="f6-seg-btn" data-radio-val="static">Static IP Address</button>
+          </div>
+
+          <section id="quickSetStaticWrap" class="none f6-stack-sm">
+            <p class="quickset-connect-info f6-helper-text">This type is applicable if you are assigned a fixed IP address for accessing the internet.</p>
+            <div class="f6-grid-2">
+              <div class="f6-field"><label class="f6-lbl">IP Address</label><input type="text" id="wanIP" name="wanIP" class="form-control validatebox f6-mono" maxlength="15" required="required" data-options='{"type":"ip"}' placeholder="IP"></div>
+              <div class="f6-field"><label class="f6-lbl">Subnet Mask</label><input type="text" id="wanMask" name="wanMask" class="form-control validatebox f6-mono" maxlength="15" required="required" data-options='{"type":"mask"}' placeholder="Subnet Mask"></div>
+              <div class="f6-field"><label class="f6-lbl">Default Gateway</label><input type="text" id="wanGateway" name="wanGateway" class="form-control validatebox f6-mono" maxlength="15" required="required" data-options='{"type":"ip"}' placeholder="Default Gateway"></div>
+              <div class="f6-field"><label class="f6-lbl">Preferred DNS</label><input type="text" id="wanDns1" name="wanDns1" class="form-control validatebox f6-mono" maxlength="15" required="required" data-options='{"type":"ip"}' placeholder="Preferred DNS Server"></div>
+              <div class="f6-field"><label class="f6-lbl">Alternate DNS</label><input type="text" id="wanDns2" name="wanDns2" class="form-control validatebox f6-mono" maxlength="15" data-options='{"type":"ip"}' placeholder="Alternate DNS Server"></div>
+            </div>
+          </section>
+
+          <section id="quickSetDHCPWrap" class="none">
+            <p class="quickset-connect-info f6-helper-text">This type is applicable if you can access the internet without configuration after connecting the cable with internet connectivity to your computer.</p>
+          </section>
+
+          <section id="quickSetPPPoEWrap" class="f6-stack-sm">
+            <p class="quickset-connect-info f6-helper-text">This type is applicable if you have a user name and password for setting up a broadband dial-up connection.<span class="inport-account"> You can<span id="inportBtn" style="color:var(--f6-teal);cursor:pointer;font-weight:600"> import them from your original router.</span></span></p>
+            <div class="f6-grid-2">
+              <div class="f6-field"><label class="f6-lbl" for="wanPPPoEUser">User Name</label><input type="text" id="wanPPPoEUser" name="wanPPPoEUser" class="form-control validatebox" maxlength="128" required="required" data-options='{"type": "ascii"}'></div>
+              <div class="f6-field">
+                <label class="f6-lbl" for="wanPPPoEPwd">Password</label>
+                <div class="f6-pwd-wrap">
+                  <input type="password" id="wanPPPoEPwd" name="wanPPPoEPwd" class="form-control validatebox pwd-input" maxlength="128" required="required" data-options='{"type": "ascii"}'>
+                  <label class="icon-eye vis-eyes icon-eye-open none"></label>
+                  <label class="icon-eye invis-eyes icon-eye-close"></label>
+                </div>
+              </div>
+            </div>
+            <div id="formAdvanced" class="none">
+              <div class="form-advanced f6-adv-toggle" id="wanAdvanced"><span>Advanced</span><span class="icon-down-circular"></span><span class="icon-up-circular none"></span></div>
+              <div id="wanServer" class="none f6-grid-2" style="margin-top:10px">
+                <div class="f6-field"><label class="f6-lbl">Server Name</label><input type="text" id="wanServerName" name="wanServerName" class="form-control validatebox" maxlength="64" data-options='{"type":"ascii"}'></div>
+                <div class="f6-field"><label class="f6-lbl">Service Name</label><input type="text" id="wanServiceName" name="wanServiceName" class="form-control validatebox" maxlength="64" data-options='{"type":"ascii"}'></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="f6-stack-sm" style="padding-top:14px;border-top:1px solid var(--f6-line)">
+          <div class="f6-sec-title"><span class="f6-accent-bar"></span><h2>Wireless</h2></div>
+          <div class="f6-grid-2">
+            <div class="f6-field"><label class="f6-lbl" for="wifiSSID">WiFi Name</label><input type="text" name="wifiSSID" id="wifiSSID" class="form-control validatebox" maxlength="32" required="required" data-options='{"type":"ssid"}' placeholder="WiFi Name"></div>
+            <div class="f6-field">
+              <label class="f6-lbl" for="wifiPwd">WiFi Password</label>
+              <div class="f6-pwd-wrap">
+                <input type="password" name="wifiPwd" id="wifiPwd" class="form-control validatebox pwd-input" maxlength="63" placeholder="WiFi Password" data-options='{"type":"ssidPasword","args":[8, 63]}'>
+                <label class="icon-eye vis-eyes icon-eye-open none"></label>
+                <label class="icon-eye invis-eyes icon-eye-close"></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+      <footer class="quickset-footer" style="margin-top:18px;display:flex;justify-content:flex-end;gap:10px">
+        <a href="./index.html" class="btn f6-btn-ghost" style="text-decoration:none">Back</a>
+        <input class="btn f6-btn-primary" type="button" id="save" value="OK" style="min-width:140px">
+      </footer>
+    </article>
+
+    <article class="quickSet box-shadow f6-quick-card none" id="quicksetDoneWrap">
+      <div id="savedWrap" style="padding:36px 0;text-align:center">
+        <div id="status" class="icon-success" style="margin:0 auto 12px"></div>
+        <div class="f6-modal-title">Saved!</div>
+        <div id="wireSuccess" class="none"></div>
+        <div id="wirelessSuccess" class="none" style="margin-top:8px">
+          <span class="f6-sec-sub">The wireless connection has been released. Please connect to the WiFi network named:</span>
+          <div class="f6-chip f6-mono" id="newSSID" style="margin-top:10px;font-size:14px">Tenda_AABBCC</div>
+        </div>
+      </div>
+    </article>
+
+    <section id="inportWanPPPOE" class="dialog f6-modal-card none">
+      <div class="dialog-header f6-modal-head"><div class="dialog-title"><span>Import User Name and Password</span><span class="dialog-close">&times;</span></div></div>
+      <div class="dialog-container f6-modal-body">
+        <div style="margin-bottom:8px">Step 1: Power on the original router.</div>
+        <div style="margin-bottom:12px">Step 2: Connect one end of an Ethernet cable to the WAN port of the original router and the other end to a LAN port of the new router. The new router then automatically imports the broadband service user name and password from the original router.</div>
+        <div style="position:relative;font-size:12px;text-align:center">
+          <span class="oldDev">Original Router</span><span class="newDev">New Router</span>
+          <img src="img/inport.png" style="max-width:100%;margin:14px auto;border-radius:12px">
+        </div>
+        <div class="help-block f6-sec-sub">When import succeeds, all the LAN port indicators of the new router turn on for 3 seconds and this page is closed. You only need to set a WiFi password then.</div>
+      </div>
+    </section>
+    <div id="progress-overlay" class="modal fade"></div>
+  </section>
+
+  <section class="wireless-container none f6-quick-wrap" id="quickWireless">
+    <div class="f6-quick-card">
+      <div class="wireless-header" style="margin-bottom:16px">
+        <h4 style="margin:0 0 4px;font-size:16px">Your WiFi network is not encrypted.</h4>
+        <p class="f6-sec-sub" style="margin:0">You are recommended to set a WiFi password for network security.</p>
+      </div>
+      <div class="wireless-content f6-stack-sm">
+        <div class="f6-field"><label class="f6-lbl" for="quickSSID">WiFi Name</label><input type="text" name="wifiSSID" id="quickSSID" class="form-control validatebox longthen" maxlength="32" required="required" data-options='{"type":"ssid"}' placeholder=""></div>
+        <div class="f6-field"><label class="f6-lbl" for="quickPwd">WiFi Password</label><input type="password" name="wifiPwd" id="quickPwd" class="form-control validatebox longthen" maxlength="63" data-options='{"type":"ssidPasword","args":[8,63]}'></div>
+      </div>
+      <footer class="wireless-footer" style="margin-top:18px;display:flex;justify-content:flex-end">
+        <button class="btn f6-btn-primary" id="sure" style="min-width:140px">OK</button>
+      </footer>
+    </div>
+  </section>
+</div>
+<script src="./js/libs/j.js?8c9a974156eba419b93e349f4f0d7671?t=20177141617"></script>
+<script src="./js/libs/reasy-ui-1.0.3.js?5e066758d27c6bd9ece8818805974fd9?t=20177141617"></script>
+<script src="./js/libs/common.js?25cf1b370d0c40f4889d2bcf5f4e003e?t=20177141617"></script>
+<script src="./js/quickset.js?b757e7b1d98bfe74d9580c81ebaa7702?t=20177141617"></script>
+<script src="./js/libs/time-zone.js?c4ad68fe941f16720175e24e0695d13e?t=20177141617"></script>
+</body>
+</html>

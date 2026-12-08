@@ -339,8 +339,8 @@ export function AdministrationView({
             </div>
             <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
               {isBn
-                ? 'আসল V12.02.01.74_multi_US ফাইলে লেফট সাইডবার, ফ্লোটিং টপবার, ফিউচারিস্টিক লগইন, ৪টি KPI কার্ড, লাইভ ট্রাফিক এরিয়া চার্ট, অরবিটাল নেটওয়ার্ক ম্যাপ, অ্যানিমেটেড টগল, বাংলা ভাষা, থিম, Wi-Fi QR ও মোবাইল বটম বার যুক্ত করে RTK0 CRC32 (0xb970d85b), cs6c Sum16, LZMA আনকম্প্রেসড সাইজ ও প্রতিটি ফাইলের NUL টার্মিনেশন যাচাই করা হয়েছে।'
-                : 'Built directly from your V12.02.01.74_multi_US image with Futuristic left sidebar, floating TopBar, orbital Login, 4 KPI bento cards, gradient SVG traffic chart, live orbital network map, pill toggle switches, Bengali (bn), Light/Dark/Auto themes, Wi-Fi QR & mobile bottom nav. RTK0 ~CRC32 (0xb970d85b), cs6c Sum16 (0x0000), explicit LZMA size (3,063,752 B), and trailing NUL bytes verified.'}
+                ? 'আসল V12.02.01.74_multi_US ফাইলের ১২টি HTML পেজ ও CSS সম্পূর্ণ নতুন করে ওয়েব প্রিভিউ ডিজাইনে রূপান্তর করা হয়েছে (লেফট সাইডবার, টপবার, ৬-রো স্ট্যাটাস ড্যাশবোর্ড, অরবিটাল লগইন, গেমার মোড, শিল্ড, চ্যানেল অ্যানালাইজার, ডিভাইস অ্যালিয়াস ও আইকন এডিটর, বাংলা ভাষা ও Wi-Fi QR)। RTK0 ~CRC32 (0xf09811b8), cs6c Sum16 ও LZMA যাচাইকৃত।'
+                : 'Built from V12.02.01.74_multi_US with all 12 HTML pages & CSS rebuilt to match this Web Preview (Sidebar, TopBar, 6-row Status dashboard, Orbital Login, Gamer Mode, Shield, Channel Analyzer, Alias & Icon editor, Bengali & Wi-Fi QR) with zero stock Bootstrap remaining. RTK0 ~CRC32 (0xf09811b8), cs6c Sum16 (0x0000), explicit LZMA size (3,063,752 B), and trailing NUL bytes verified.'}
             </p>
           </div>
           <button

@@ -1,0 +1,92 @@
+<section class="container-fluid f6-page-stack">
+  <div id="f6ParentalPauseMount" class="f6-card"></div>
+
+  <form class="form-horizontal f6-card" id="controlsDevices">
+    <div class="f6-card-head">
+      <div>
+        <div class="f6-sec-title"><span class="f6-accent-bar"></span><h2>Online Devices</h2></div>
+        <p class="f6-sec-sub">Endpoint <span class="f6-mono">/goform/getParentControl</span> · Toggle management per device.</p>
+      </div>
+    </div>
+    <fieldset>
+      <div class="table-responsive f6-table-box">
+        <table class="table f6-table">
+          <thead>
+            <tr>
+              <th class="col-sm-4">Device Name</th>
+              <th class="col-sm-3">IP Address</th>
+              <th class="col-sm-3">Online Duration</th>
+              <th class="col-sm-2" style="text-align:center">Manage</th>
+            </tr>
+          </thead>
+          <tbody id="onlineList"></tbody>
+        </table>
+      </div>
+    </fieldset>
+  </form>
+
+  <form class="form-horizontal f6-card" id="accessControl">
+    <div class="f6-card-head">
+      <div>
+        <div class="f6-sec-title"><span class="f6-accent-bar"></span><h2>Access Restrictions</h2></div>
+        <p class="help-block f6-sec-sub" style="margin:4px 0 0">Settings below will be applied to all managed devices</p>
+      </div>
+    </div>
+    <fieldset class="f6-stack-sm">
+      <div class="f6-grid-2">
+        <div class="f6-field">
+          <label class="f6-lbl">Allow access during</label>
+          <div class="f6-time-row">
+            <select id="startHour" class="form-control input-mini"><option value="00">00</option></select>
+            <span>:</span>
+            <select id="startMin" class="form-control input-mini"><option value="00">00</option></select>
+            <span>~</span>
+            <select id="endHour" class="form-control input-mini"><option value="00">00</option></select>
+            <span>:</span>
+            <select id="endMin" class="form-control input-mini"><option value="00">00</option></select>
+          </div>
+        </div>
+        <div class="f6-field">
+          <label class="f6-lbl">Website Restrictions</label>
+          <select id="parentCtrlURLFilterMode" class="form-control none">
+            <option value="disable">Disable</option>
+            <option value="permit">Only Permit</option>
+            <option value="forbid">Only Forbid</option>
+          </select>
+          <div class="f6-seg" id="f6UrlModeSeg">
+            <button type="button" class="f6-seg-btn" data-url-mode="disable">Disable</button>
+            <button type="button" class="f6-seg-btn" data-url-mode="permit">Only Permit</button>
+            <button type="button" class="f6-seg-btn" data-url-mode="forbid">Only Forbid</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="f6-field">
+        <label class="f6-lbl">Repeat</label>
+        <div class="f6-day-pills">
+          <label class="f6-day-pill" for="day0"><input type="checkbox" id="day0" value="ALL"><span>Everyday</span></label>
+          <label class="f6-day-pill" for="day1"><input type="checkbox" id="day1" value="Mon"><span>Mon.</span></label>
+          <label class="f6-day-pill" for="day2"><input type="checkbox" id="day2" value="Tue"><span>Tue.</span></label>
+          <label class="f6-day-pill" for="day3"><input type="checkbox" id="day3" value="Wed"><span>Wed.</span></label>
+          <label class="f6-day-pill" for="day4"><input type="checkbox" id="day4" value="Thu"><span>Thu.</span></label>
+          <label class="f6-day-pill" for="day5"><input type="checkbox" id="day5" value="Fri"><span>Fri.</span></label>
+          <label class="f6-day-pill" for="day6"><input type="checkbox" id="day6" value="Sat"><span>Sat.</span></label>
+          <label class="f6-day-pill" for="day7"><input type="checkbox" id="day7" value="Sun"><span>Sun.</span></label>
+        </div>
+      </div>
+
+      <div id="urlFilterWrap" class="none f6-stack-sm" style="padding-top:8px;border-top:1px solid var(--f6-line)">
+        <div class="f6-field">
+          <label class="f6-lbl" for="urlFilterAllow" id="websiteLabel">Unblocked Websites</label>
+          <div class="f6-inline-input">
+            <input type="text" id="urlFilterAllow" name="urlFilterAllow" maxlength="128" class="form-control validatebox" data-options='{"type":"url"}' placeholder="e.g. youtube.com">
+            <span class="operate icon-add f6-icon-btn" id="addUrl" title="Add"></span>
+          </div>
+        </div>
+        <div class="table-responsive f6-table-box">
+          <table class="table f6-table"><tbody id="urlList"></tbody></table>
+        </div>
+      </div>
+    </fieldset>
+  </form>
+</section>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="renderer" content="webkit">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Tenda F6 Futuristic Console</title>
+<link rel="shortcut icon" href="./favicon.ico">
+<link rel="stylesheet" href="./css/style.css?4757ea6d48a0e7c572b2435766d147ea">
+<link rel="stylesheet" href="./css/reasyui.css?8de101205c57c6e7dc1114ee5466143b?t=20177141617">
+<link rel="stylesheet" href="./css/index.css?ce6cfbace57cebed91ff91b25d662690?t=20177141617">
+<link rel="stylesheet" href="./css/theme.css?41818435648fc49166109662596c49ed">
+<script src="js/libs/custom.js?3587a084101bf2bf54856664b6e1a7bd"></script>
+<script src="js/libs/macro_config.js?e1a16ee4c2bf5581c863f100fc4e2d7f"></script>
+<script src="./lang/b28n.js?78c8317e384201e772547eefdca277a8?t=20177141617"></script>
+</head>
+<body class="index-body router-canvas-bg">
+<noscript><div id="testJs" class="test-tips"><p>Error! The browser does not support JavaScript.</p><p>Please enable JavaScript or try another browser compatible with JavaScript to experience more features of the device.</p></div></noscript>
+<div id="main_content" class="none">
+<header class="masthead hidden-xs none" aria-hidden="true">
+  <div class="container">
+    <div class="navbar-login row">
+      <a class="brand" href="http://tenda.com.cn/" target="_blank" title="Tenda"><img name="logo-inverse" alt="Tenda LOGO"></a>
+      <div class="nav-lang">
+        <span style="float:left" id="appManage">Tenda App</span>
+        <span id="loginout" class="none" style="float:left;margin-left:10px">Logout</span>
+        <div id="selectLang"></div>
+      </div>
+    </div>
+  </div>
+</header>
+<section class="container f6-shell-root">
+  <div class="row main-container f6-shell-flex">
+    <div class="navbar navbar-default col-sm-3 col-lg-2 f6-sidebar" id="nav">
+      <div class="navbar-header none">
+        <img name="logo-inverse" alt="Tenda LOGO" class="visible-xs-inline">
+        <button type="button" id="navbar-button" class="navbar-toggle collapsed">
+          <span class="sr-only">Toggle navigation</span>
+          <span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
+        </button>
+      </div>
+      <nav class="navbar-collapse f6-nav-scroll" id="nav-menu">
+        <ul class="nav nav-content" id="sub-menu">
+          <li><a id="status" href="javascript:void(0)" class="active"><span class="menu icon-signal active" name="pic-status">&nbsp;</span><span class="nav-des">Status</span></a></li>
+          <li><a id="network" href="javascript:void(0)"><span class="menu icon-net1" name="pic-status">&nbsp;</span><span class="nav-des">Internet Settings</span></a></li>
+          <li><a id="wireless" href="javascript:void(0)"><span class="menu icon-wireless" name="pic-status">&nbsp;</span><span class="nav-des">Wireless Settings</span></a></li>
+          <li id="userManageWrap"><a id="userManage" href="javascript:void(0)"><span class="menu icon-user-manage" name="pic-user">&nbsp;</span><span class="nav-des">User Management</span></a></li>
+          <li id="netCtrNavWrap"><a id="net-control" href="javascript:void(0)"><span class="menu icon-speed" name="pic-netCtrl">&nbsp;</span><span class="nav-des">Bandwidth Control</span></a></li>
+          <li class="routerMode"><a id="parental-controls" href="javascript:void(0)"><span class="menu icon-parent-control">&nbsp;</span><span class="nav-des">Parental Controls</span></a></li>
+          <li><a id="advanced" href="javascript:void(0)"><span class="menu icon-adv" name="pic-adv">&nbsp;</span><span class="nav-des">Advanced</span></a></li>
+          <li><a id="ipv6" href="javascript:void(0)"><span class="menu icon-IPv6">&nbsp;</span><span class="nav-des">IPv6</span></a></li>
+          <li><a id="system" href="javascript:void(0)"><span class="menu icon-setting" name="pic-sys">&nbsp;</span><span class="nav-des">Administration</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <article class="col-sm-9 col-lg-10 main-content f6-main-col" id="main-content">
+      <div id="iframe"></div>
+    </article>
+  </div>
+</section>
+<footer class="container navbar-fixed-bottom f6-save-dock">
+  <div class="row">
+    <div class="col-sm-3 col-lg-2 hidden-xs nav-footer-icon none" id="nav-footer-icon">
+      <div id="nav-footer-icon-cn" class="none"><div class="nav-href-wrap"><a class="nav-href" target="_blank" href="http://www.tenda.com.cn/">Website</a></div><div class="nav-href-wrap"><a class="nav-href" target="_blank" href="http://weibo.com/100tenda">Sina Microblog</a></div><div class="nav-href-wrap"><a class="nav-href" target="_blank" href="/wechart.html">Wechat</a></div></div>
+      <div id="nav-footer-icon-multi"><div class="nav-href-wrap"><a class="nav-href icon-facebook" target="_blank" href="https://www.facebook.com/tendatechnology"></a></div><div class="nav-href-wrap"><a class="nav-href icon-twitter" target="_blank" href="https://twitter.com/tendasz1999"></a></div></div>
+    </div>
+    <div class="col-sm-9 col-lg-10 main-footer f6-action-bar">
+      <button class="btn none f6-btn-ghost" id="cancel">Cancel</button>
+      <button class="btn btn-frist btn-primary none f6-btn-primary" id="submit">OK</button>
+    </div>
+  </div>
+</footer>
+<div id="form-massage" class="none f6-toast"></div>
+<section id="progressDianoseWrapper" class="dialog f6-modal-card none" style="z-index:3100">
+  <div class="dialog-header f6-modal-head"><div class="dialog-title"><span>Firmware Upgrade</span></div></div>
+  <div class="dialog-container f6-modal-body">
+    <div class="upgrade-body">
+      <p class="progress-tip f6-modal-sub">Upgrading...</p>
+      <div class="progress f6-prog-track"><div class="progress-bar f6-prog-fill"></div></div>
+    </div>
+  </div>
+</section>
+<div id="progress-overlay" class="modal fade"></div>
+<div id="upgradeDianoseWrapperTitle" class="none">Firmware Upgrade</div>
+<section id="upgradeDianoseWrapper" class="none f6-modal-inner">
+  <div class="dialog-container">
+    <div id="curNewVersionMsg" class="none" style="padding:28px 0;text-align:center">
+      <div class="center-block" style="width:56px"><p class="icon-success"></p></div>
+      <p class="f6-modal-title">Detection complete</p>
+      <p class="help-block">No later version</p>
+    </div>
+    <div id="upgradeConfig" class="none">
+      <div class="upgrade-header"><div id="upgradeRemind"></div></div>
+      <div class="upgrade-body clearfix">
+        <div class="none" id="newVersionContent"></div>
+        <div class="none" id="waitDownload" style="padding:24px 0;text-align:center"><p>Waiting for download...</p></div>
+        <div id="progress" style="margin:20px 0">
+          <p class="help-block" id="progress-msg" style="text-align:center;margin-bottom:10px">Upgrading...</p>
+          <div class="progress f6-prog-track"><div class="progress-bar f6-prog-fill"></div></div>
+        </div>
+      </div>
+      <div class="upgrade-footer">
+        <div class="btn-group none" id="upgradeBtnGroup" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%">
+          <div class="text-center text-danger" style="width:100%" id="upgradeErrorMsg"></div>
+          <input type="button" value="Upgrade" class="btn btn-primary f6-btn-primary upgradeBtnImmediatelyBtn" id="upgradeBtnImmediatelyBtn">
+          <input type="button" value="Not Now" class="btn f6-btn-ghost notUpgradeBtn" id="notUpgradeBtn">
+        </div>
+        <div class="footer-msg text-center none" id="upgradeWarn" style="margin-top:12px">
+          <p class="text-primary">Do not power off the router during the upgrade.</p>
+          <p class="help-block">If you power off the router, it may not work properly.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div id="appDianoseWrapperTitle" class="none">Remote Management with Tenda App</div>
+<div id="appDianoseWrapper" class="dialog-container none"><img src="img/app.png" style="width:140px;height:140px"></div>
+<section id="changeModeInfo" class="none dialog f6-modal-card">
+  <div class="dialog-header f6-modal-head"><div class="dialog-title"><span>Reboot</span><span class="dialog-close">&times;</span></div></div>
+  <div class="dialog-container f6-modal-body">
+    <div id="modeMsg" class="f6-modal-sub"></div>
+    <div class="ap-btn-group f6-modal-actions">
+      <input type="button" value="Cancel" class="btn f6-btn-ghost dialog-close">
+      <input type="button" value="OK" class="btn btn-primary f6-btn-primary" id="ok">
+    </div>
+  </div>
+</section>
+<section id="setRelayWrapper" class="none f6-modal-inner">
+  <div class="dialog-container">
+    <div id="hasRelayPwd">
+      <div id="wifiRelaySSID" style="margin-bottom:12px"><p class="form-control-static" data-title="windy">Enter password of "windy".</p></div>
+      <div class="form-group f6-pwd-wrap" id="wifiRelayPwdWrap" style="margin-bottom:14px">
+        <input type="password" name="wifiRelayPwd" id="wifiRelayPwd" maxlength="64" class="form-control validatebox" data-options='{"type": "ascii"}'>
+        <label class="icon-eyes vis-eyes icon-eye-open none"></label>
+        <label class="icon-eyes invis-eyes icon-eye-close"></label>
+      </div>
+      <div class="form-group" style="margin-bottom:10px"><input class="btn f6-btn-primary" style="width:100%" type="button" id="connectRelay" value="Connect"></div>
+      <div class="help-block" style="font-size:11px">When you click Connect, the router reboots to make the settings effective. Use <span style="color:#14b8a6;font-weight:600">tendawifi.com</span> to log in to the web UI.</div>
+    </div>
+    <div id="noRelayPwd" class="none" style="text-align:center">
+      <p style="font-weight:600;margin-bottom:8px">The select WiFi network requires no password. Do you want to connect?</p>
+      <p class="help-block" style="font-size:12px;margin-bottom:16px">When you click OK, the router reboots to make the settings effective. Use <span style="color:#14b8a6;font-weight:600">tendawifi.com</span> to log in to the web UI.</p>
+      <div class="f6-modal-actions">
+        <input type="button" value="Cancel" class="btn f6-btn-ghost" id="cancel-model">
+        <input type="button" value="OK" class="btn f6-btn-primary" id="sure">
+      </div>
+    </div>
+  </div>
+</section>
+<section id="setPassWord" class="none f6-modal-inner">
+  <div class="dialog-container">
+    <div class="dialog-msg" style="margin-bottom:16px;font-size:13px">The current router has not set a login password, it is recommended to go to the settings!</div>
+    <div class="f6-modal-actions">
+      <input type="button" value="Cancel" class="btn f6-btn-ghost" id="cancelSet">
+      <input type="button" value="Go to set" class="btn f6-btn-primary" id="goSet">
+    </div>
+  </div>
+</section>
+</div>
+<script src="./js/libs/j.js?8c9a974156eba419b93e349f4f0d7671?t=20177141617"></script>
+<script src="./js/libs/reasy-ui-1.0.3.js?5e066758d27c6bd9ece8818805974fd9?t=20177141617"></script>
+<script src="./js/libs/common.js?25cf1b370d0c40f4889d2bcf5f4e003e?t=20177141617"></script>
+<script src="./js/libs/ajaxupload.js?008608fe9ea29a23c5855dd67518e853"></script>
+<script src="./js/libs/sea.js?7ec615f903fb51b7dfc6eff90c28bb4b"></script>
+<script src="./js/index.js?f3ea1fe705c2a12b875dfc37646d201d?t=20177141617"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<section class="container-fluid f6-page-stack">
+  <form class="form-horizontal f6-card" id="attachedDevices">
+    <div class="f6-card-head">
+      <div>
+        <div class="f6-sec-title"><span class="f6-accent-bar"></span><h2>Online Devices <span id="qosDeviceCount" class="f6-chip f6-mono" style="margin-left:6px"></span></h2></div>
+        <p class="f6-sec-sub">Endpoint <span class="f6-mono">/goform/getQos</span> · Toggle internet access or rename devices locally.</p>
+      </div>
+      <div id="f6QosActions" class="f6-head-actions"></div>
+    </div>
+    <div id="f6QosFilterBar" class="f6-filter-bar"></div>
+    <fieldset>
+      <div class="table-responsive f6-table-box">
+        <table class="table f6-table">
+          <thead id="onlineListHead">
+            <tr>
+              <th class="col-sm-4">Device Name</th>
+              <th class="col-sm-4">MAC Address</th>
+              <th class="col-sm-4 connectPermit" style="text-align:center">Connection</th>
+            </tr>
+          </thead>
+          <tbody id="qosList"></tbody>
+        </table>
+      </div>
+    </fieldset>
+  </form>
+
+  <form class="form-horizontal f6-card" id="blockedDevices">
+    <div class="f6-card-head">
+      <div>
+        <div class="f6-sec-title"><span class="f6-accent-bar" style="background:#f43f5e"></span><h2>Add to Blacklist <span id="blockedDeviceCount" class="f6-chip f6-mono" style="margin-left:6px"></span></h2></div>
+        <p class="f6-sec-sub">Devices listed here are disconnected from WAN access.</p>
+      </div>
+    </div>
+    <fieldset>
+      <div class="table-responsive f6-table-box">
+        <table class="table f6-table">
+          <thead>
+            <tr>
+              <th class="col-sm-4">Device Name</th>
+              <th class="col-sm-4">MAC Address</th>
+              <th class="col-sm-4" style="text-align:center">Unlimit</th>
+            </tr>
+          </thead>
+          <tbody id="qosListAccess"></tbody>
+        </table>
+      </div>
+    </fieldset>
+  </form>
+  <section class="icon-manufacturer" style="visibility:hidden;height:0;overflow:hidden">&nbsp;</section>
+</section>

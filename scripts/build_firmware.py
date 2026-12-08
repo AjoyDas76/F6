@@ -13,8 +13,36 @@ import zlib
 
 from bn_translations import build_bn_json
 
-INPUT_BIN = "public/assets/aistudio/IPv6_in_GUI_V12.02.01.74_multi_US_fc727924.txt"
+INPUT_BIN = "scripts/base_f6v5_v12_02_01_74.bin"
 OUTPUT_BIN = "public/firmware/Tenda_F6V5_Futuristic_V12.02.01.74_multi.bin"
+
+CUSTOM_HTML_PAGES = {
+    "/index.html": "scripts/webui/pages/index.html",
+    "/login.html": "scripts/webui/pages/login.html",
+    "/status.html": "scripts/webui/pages/status.html",
+    "/network.html": "scripts/webui/pages/network.html",
+    "/wireless.html": "scripts/webui/pages/wireless.html",
+    "/net-control.html": "scripts/webui/pages/net-control.html",
+    "/userManage.html": "scripts/webui/pages/userManage.html",
+    "/parental-controls.html": "scripts/webui/pages/parental-controls.html",
+    "/advanced.html": "scripts/webui/pages/advanced.html",
+    "/ipv6.html": "scripts/webui/pages/ipv6.html",
+    "/system.html": "scripts/webui/pages/system.html",
+    "/quickset.html": "scripts/webui/pages/quickset.html",
+}
+
+LEGACY_EMPTY_ASSETS = {
+    "/css/reasyui.css": b"/* f6 */",
+    "/css/style.css": b"",
+    "/css/wechart.css": b"",
+    "/css/index.css": b"",
+    "/css/quickset.css": b"",
+    "/css/login.css": b"",
+    "/fonts/icomoon.svg": b"<svg/>",
+    "/fonts/icomoon.ttf": b"",
+    "/fonts/icomoon.woff": b"",
+    "/js/libs/j_ajaxError.js": b"/* unused */",
+}
 
 RAM_BASE = 0x80000400
 TABLE_OFF = 0x1C7A90
@@ -29,6 +57,11 @@ def minify_css(css: str) -> str:
     css = re.sub(r"\s+", " ", css)
     css = re.sub(r"\s*([{}:;,])\s*", r"\1", css)
     return css.replace(";}", "}").strip()
+
+
+def minify_html_safe(html: str) -> str:
+    html = re.sub(r"<!--[\s\S]*?-->", "", html)
+    return re.sub(r">\s+<", "><", html).strip()
 
 
 def minify_js_safe(js: str) -> str:
@@ -115,12 +148,15 @@ def main() -> None:
         build_bn_json(de_ref_keys), ensure_ascii=False, separators=(",", ":")
     ).encode("utf-8")
 
+    patched_html_count = 0
     patched_entries: list[tuple[str, bytes, bool]] = []
     for path, data in entries:
-        if path == "/fonts/icomoon.eot":
+        if path in ("/fonts/icomoon.eot", "/lang/bn/translate.json"):
             patched_entries.append(("/lang/bn/translate.json", bn_json_bytes, True))
         elif path == "/css/theme.css":
             patched_entries.append((path, theme_css, False))
+        elif path in LEGACY_EMPTY_ASSETS:
+            patched_entries.append((path, LEGACY_EMPTY_ASSETS[path], False))
         elif path == "/js/libs/custom.js":
             patched_entries.append((path, custom_js, False))
         elif path == "/js/libs/macro_config.js":
@@ -132,52 +168,20 @@ def main() -> None:
             patched_entries.append((path, txt.encode("utf-8"), False))
         elif path == "/lang/b28n.js":
             txt = data.decode("utf-8")
-            txt = txt.replace(
-                'special={zh:"cn",',
-                'special={bn:"bn","bn-bd":"bn","bn-in":"bn",zh:"cn",',
-            )
-            txt = txt.replace('en:"English",', 'en:"English",bn:"বাংলা",')
-            assert 'bn:"বাংলা"' in txt
-            b_data = txt.encode("utf-8")
-            if os.path.exists(esbuild):
-                b_data = subprocess.run([esbuild, "--minify", "--charset=utf8"], input=b_data, capture_output=True, check=True).stdout
-            patched_entries.append((path, b_data, False))
-        elif path == "/fonts/icomoon.svg":
-            patched_entries.append((path, b"<svg/>", False))
-        elif path == "/fonts/icomoon.woff":
-            patched_entries.append((path, b"", False))
-        elif path == "/js/libs/j_ajaxError.js":
-            patched_entries.append((path, b"/* unused */", False))
-        elif path.endswith(".js") and path not in ("/js/libs/custom.js", "/js/libs/macro_config.js", "/js/libs/j_ajaxError.js"):
-            if os.path.exists(esbuild):
-                m = subprocess.run([esbuild, "--loader=js", "--minify", "--charset=utf8"], input=data, capture_output=True, check=True).stdout
-                patched_entries.append((path, m, False))
-            else:
-                patched_entries.append((path, data, False))
-        elif path == "/css/style.css":
-            txt = data.decode("utf-8")
-            txt = (
-                txt.replace(
-                    "src:url(../fonts/icomoon.eot?16ldpc);src:url(../fonts/icomoon.eot?16ldpc#iefix) format('embedded-opentype'),",
-                    "src:",
+            if 'bn:"বাংলা"' not in txt:
+                txt = txt.replace(
+                    'special={zh:"cn",',
+                    'special={bn:"bn","bn-bd":"bn","bn-in":"bn",zh:"cn",',
                 )
-                .replace(",url(../fonts/icomoon.woff?16ldpc) format('woff')", "")
-                .replace(",url(../fonts/icomoon.svg?16ldpc#icomoon) format('svg')", "")
-            )
+                txt = txt.replace('en:"English",', 'en:"English",bn:"বাংলা",')
+            assert 'bn:"বাংলা"' in txt
             patched_entries.append((path, txt.encode("utf-8"), False))
-        elif path == "/login.html":
-            txt = data.decode("utf-8")
-            # Expose language selector on login card & remove legacy inline margin interference
-            txt = txt.replace('class="form-group ico-groups country none"', 'class="form-group ico-groups country"')
-            patched_entries.append((path, txt.encode("utf-8"), False))
-        elif path == "/index.html":
-            txt = data.decode("utf-8")
-            txt = txt.replace('style="background:#ed7020"', "")
-            patched_entries.append((path, txt.encode("utf-8"), False))
-        elif path == "/advanced.html":
-            txt = data.decode("utf-8")
-            txt = txt.replace('style="background:#f6f6f6;border-top:1px solid #e4e4e4"', "")
-            patched_entries.append((path, txt.encode("utf-8"), False))
+        elif path in CUSTOM_HTML_PAGES:
+            html_file = CUSTOM_HTML_PAGES[path]
+            assert os.path.exists(html_file), f"Missing custom HTML: {html_file}"
+            html_txt = minify_html_safe(open(html_file, "r", encoding="utf-8").read())
+            patched_entries.append((path, html_txt.encode("utf-8"), False))
+            patched_html_count += 1
         elif path.endswith("/translate.json"):
             d = json.loads(data.decode("utf-8"))
             cleaned = {k: v for k, v in d.items() if not k.startswith("/*---")}
@@ -185,6 +189,10 @@ def main() -> None:
             patched_entries.append((path, comp, False))
         else:
             patched_entries.append((path, data, False))
+
+    assert patched_html_count == len(CUSTOM_HTML_PAGES), (
+        f"Expected {len(CUSTOM_HTML_PAGES)} HTML pages patched, got {patched_html_count}"
+    )
 
     # Build new decompressed image strictly within WEB_DATA_START .. WEB_DATA_END
     out_img = bytearray(orig_img)

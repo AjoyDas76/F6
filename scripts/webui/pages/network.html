@@ -1,0 +1,150 @@
+<section class="container-fluid f6-page-stack">
+  <form class="form-horizontal f6-card">
+    <div class="f6-card-head">
+      <div>
+        <div class="f6-sec-title"><span class="f6-accent-bar"></span><h2>Operating Mode</h2></div>
+        <p class="f6-sec-sub">Endpoint <span class="f6-mono">/goform/getWifiRelay</span></p>
+      </div>
+    </div>
+    <fieldset>
+      <div class="f6-hidden-radios">
+        <input type="radio" id="norepeat" name="wifiRelayType" value="disabled">
+        <input type="radio" id="wisp" name="wifiRelayType" value="wisp">
+        <input type="radio" id="clientap" name="wifiRelayType" value="client+ap">
+        <input type="radio" id="ap" name="wifiRelayType" value="ap">
+      </div>
+      <div class="f6-mode-grid" data-radio-group="wifiRelayType">
+        <button type="button" class="f6-mode-card" data-radio-val="disabled">
+          <div class="f6-mode-name">Router</div>
+          <p class="f6-mode-desc">In this mode, the router connects to an ISP in a wired manner and meanwhile provides WiFi signals, enabling clients to wirelessly access the internet.</p>
+        </button>
+        <button type="button" class="f6-mode-card" data-radio-val="wisp">
+          <div class="f6-mode-name">WISP</div>
+          <p class="f6-mode-desc">In this mode, the router extends the WiFi signals of ISPs like CMCC, China Unicom, and ChinaNet.</p>
+        </button>
+        <button type="button" class="f6-mode-card" data-radio-val="client+ap">
+          <div class="f6-mode-name">Universal Repeater</div>
+          <p class="f6-mode-desc">In this mode, the router can extend any WiFi signals.</p>
+        </button>
+        <button type="button" class="f6-mode-card" data-radio-val="ap">
+          <div class="f6-mode-name">AP</div>
+          <p class="f6-mode-desc">In this mode, the router functions as an AP, which is often used for wireless network coverage in hotels and SMEs.</p>
+        </button>
+      </div>
+      <div id="modeIntro" class="none">
+        <div id="routerInfo"></div><div id="wispInfo"></div><div id="clientApInfo"></div><div id="apInfo"></div>
+      </div>
+    </fieldset>
+  </form>
+
+  <section id="wanCfgWrapper" class="f6-card-wrap">
+    <form class="form-horizontal f6-card">
+      <div class="f6-card-head">
+        <div class="f6-sec-title"><span class="f6-accent-bar"></span><h2>Internet Connection</h2></div>
+        <div id="connectInfo" class="none"><span id="wanConnectStatus" class="f6-status-badge text-success"></span></div>
+      </div>
+      <fieldset>
+        <div class="f6-hidden-radios">
+          <input type="radio" id="adsl" name="wanType" value="pppoe">
+          <input type="radio" id="dhcp" name="wanType" value="dhcp">
+          <input type="radio" id="static" name="wanType" value="static">
+        </div>
+        <div class="f6-seg" data-radio-group="wanType" style="margin-bottom:12px">
+          <button type="button" class="f6-seg-btn" data-radio-val="pppoe">PPPoE</button>
+          <button type="button" class="f6-seg-btn" data-radio-val="dhcp">DHCP</button>
+          <button type="button" class="f6-seg-btn" data-radio-val="static">Static IP Address</button>
+        </div>
+
+        <div id="wan">
+          <div id="pppoe-set" class="connect-type none">
+            <p class="f6-helper-text">This type is applicable if you have a user name and password for setting up a broadband dial-up connection.</p>
+            <div class="f6-grid-2">
+              <div class="f6-field">
+                <label class="f6-lbl" for="wanPPPoEUser">User Name</label>
+                <input type="text" id="wanPPPoEUser" class="form-control validatebox" name="wanPPPoEUser" required="required" data-options='{"type": "ascii"}' maxlength="128">
+              </div>
+              <div class="f6-field">
+                <label class="f6-lbl" for="wanPPPoEPwd">Password from ISP</label>
+                <div class="f6-pwd-wrap">
+                  <input type="password" id="wanPPPoEPwd" class="form-control validatebox pwd-input" name="wanPPPoEPwd" required="required" data-options='{"type": "pppoe"}' maxlength="128">
+                  <label class="icon-eyes vis-eyes icon-eye-open none"></label>
+                  <label class="icon-eyes invis-eyes icon-eye-close"></label>
+                </div>
+              </div>
+            </div>
+            <div id="formAdvanced" style="margin-top:12px">
+              <div class="network-form-advanced f6-adv-toggle" id="wanAdvanced">
+                <span>Advanced</span><span class="icon-down-circular"></span><span class="icon-up-circular none"></span>
+              </div>
+              <div id="wanServer" class="none f6-grid-2" style="margin-top:12px">
+                <div class="f6-field">
+                  <label class="f6-lbl" for="wanServerName">Server Name</label>
+                  <input type="text" id="wanServerName" name="wanServerName" class="form-control validatebox" maxlength="64" data-options='{"type":"ascii"}'>
+                </div>
+                <div class="f6-field">
+                  <label class="f6-lbl" for="wanServiceName">Service Name</label>
+                  <input type="text" id="wanServiceName" name="wanServiceName" class="form-control validatebox" maxlength="64" data-options='{"type":"ascii"}'>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="dhcp-set" class="connect-type none">
+            <p class="f6-helper-text">This type is applicable if no account or static IP address is required for setting up an internet connection.</p>
+          </div>
+
+          <div id="static-set" class="connect-type none">
+            <p class="f6-helper-text">This type is applicable if a static IP address is required for setting up an internet connection.</p>
+            <div class="f6-grid-3">
+              <div class="f6-field">
+                <label class="f6-lbl">IP Address</label>
+                <span id="wanIP" name="wanIP" class="textboxs-ip validatebox" required="required" data-options='{"type": "ip"}'></span>
+              </div>
+              <div class="f6-field">
+                <label class="f6-lbl">Subnet Mask</label>
+                <span id="wanMask" name="wanMask" class="textboxs-mask validatebox" required="required" data-options='{"type": "mask"}'></span>
+              </div>
+              <div class="f6-field">
+                <label class="f6-lbl">Default Gateway</label>
+                <span id="wanGateway" name="wanGateway" class="textboxs-ip validatebox" required="required" data-options='{"type": "ip"}'></span>
+              </div>
+              <div class="f6-field">
+                <label class="f6-lbl">Preferred DNS</label>
+                <span id="wanDns1" name="wanDns1" class="textboxs-ip validatebox" required="required" data-options='{"type": "ip"}'></span>
+              </div>
+              <div class="f6-field">
+                <label class="f6-lbl">Alternate DNS (Optional)</label>
+                <span id="wanDns2" name="wanDns2" class="textboxs-ip validatebox" data-options='{"type": "ip"}'></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+    </form>
+  </section>
+
+  <section id="apConfigWrapper" class="f6-card-wrap">
+    <div id="wifiScan" class="none">
+      <form class="form-horizontal f6-card">
+        <div class="f6-card-head">
+          <div>
+            <div class="f6-sec-title"><span class="f6-accent-bar"></span><h2>Select WiFi Network</h2></div>
+            <p class="f6-sec-sub">Scan nearby 2.4 GHz base stations</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <img id="loading" class="img-loading none" alt="Loading..." src="img/loading.gif">
+            <button type="button" id="refreshTable" class="f6-btn-teal ico icon-refresh" title="Refresh"></button>
+          </div>
+        </div>
+        <fieldset>
+          <div class="table-responsive f6-table-box">
+            <table class="table table-hover f6-table">
+              <thead><tr><th>Select</th><th>WiFi Name</th><th>MAC Address</th><th>Channel</th><th>Security Mode</th><th>Strength</th></tr></thead>
+              <tbody id="wifiScanTbody"></tbody>
+            </table>
+          </div>
+        </fieldset>
+      </form>
+    </div>
+  </section>
+</section>

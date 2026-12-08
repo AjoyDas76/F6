@@ -1,0 +1,164 @@
+<section class="container-fluid f6-page-stack">
+  <form id="ipv6En" class="form-horizontal f6-card">
+    <div class="f6-card-head" style="margin-bottom:0">
+      <div>
+        <div class="f6-sec-title"><span class="f6-accent-bar"></span><h2>IPv6</h2></div>
+        <p class="f6-sec-sub">Endpoint <span class="f6-mono">/goform/getIPV6</span> · Dual-stack IPv6 WAN and SLAAC/DHCPv6 LAN setup.</p>
+      </div>
+      <span id="ipv6-btn" class="switch icon-toggle-off"></span>
+    </div>
+  </form>
+
+  <div class="none f6-page-stack" id="ipv6Wrap">
+    <form id="ipv6Wan" class="form-horizontal f6-card">
+      <div class="f6-card-head">
+        <div class="f6-sec-title"><span class="f6-accent-bar"></span><h2>IPv6 WAN Setup</h2></div>
+      </div>
+      <fieldset class="f6-stack-sm">
+        <div class="f6-grid-2">
+          <div class="f6-field">
+            <label class="f6-lbl" for="ipv6WanType">Connection Type</label>
+            <select id="ipv6WanType" name="ipv6WanType" class="form-control">
+              <option value="2">PPPoEv6</option>
+              <option value="0">DHCP IPv6</option>
+              <option value="1">Static IPv6</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="pppoeWrap" class="f6-grid-2">
+          <div class="f6-field">
+            <label class="f6-lbl">ISP username</label>
+            <input type="text" required="required" name="ipv6WanPPPoEUser" class="form-control validatebox" maxlength="128" data-option="">
+          </div>
+          <div class="f6-field">
+            <label class="f6-lbl">ISP password</label>
+            <input type="password" required="required" name="ipv6WanPPPoEPwd" class="form-control validatebox" maxlength="128">
+          </div>
+        </div>
+
+        <div id="checkboxWrap" class="f6-inline-check">
+          <label class="f6-check-pill" for="ipv6PPPoeTemporary">
+            <input type="checkbox" name="ipv6PPPoeTemporary" id="ipv6PPPoeTemporary">
+            <span>Get non-temporary IPv6 address</span>
+          </label>
+          <label class="f6-check-pill" for="ipv6PPPoeDelegation">
+            <input type="checkbox" name="ipv6PPPoeDelegation" id="ipv6PPPoeDelegation">
+            <span>Get IPv6 prefix delegation</span>
+          </label>
+        </div>
+
+        <div id="staticWrap" class="f6-grid-2">
+          <div class="f6-field">
+            <label class="f6-lbl">IPv6 Address / Prefix</label>
+            <div class="f6-prefix-row">
+              <input type="text" required="required" name="ipv6WanIP" class="form-control validatebox f6-mono" maxlength="128" data-options='{"type": "ipv6"}'>
+              <span>/</span>
+              <input type="text" required="required" name="ipv6IpPlen" class="form-control validatebox f6-mono f6-plen" maxlength="3" data-options='{"type": "num", "args":[1,128]}'>
+            </div>
+          </div>
+          <div class="f6-field">
+            <label class="f6-lbl">Default Gateway</label>
+            <input type="text" required="required" name="ipv6WanGateway" class="form-control validatebox f6-mono" maxlength="128" data-options='{"type": "ipv6"}'>
+          </div>
+          <div class="f6-field">
+            <label class="f6-lbl">Preferred DNS</label>
+            <input type="text" required="required" name="ipv6WanDns1" class="form-control validatebox f6-mono" maxlength="128" data-options='{"type": "ipv6"}'>
+          </div>
+          <div class="f6-field">
+            <label class="f6-lbl">Alternate DNS</label>
+            <input type="text" name="ipv6WanDns2" class="form-control validatebox f6-mono" maxlength="128" data-options='{"type": "ipv6"}'>
+          </div>
+        </div>
+      </fieldset>
+    </form>
+
+    <form id="ipv6Lan" class="form-horizontal f6-card">
+      <div class="f6-card-head">
+        <div class="f6-sec-title"><span class="f6-accent-bar"></span><h2>IPv6 LAN Setup</h2></div>
+      </div>
+      <fieldset class="f6-stack-sm">
+        <div class="f6-grid-2">
+          <div class="f6-field">
+            <label class="f6-lbl" for="ipv6LanType">LAN IPv6</label>
+            <select id="ipv6LanType" name="ipv6LanType" class="form-control"><option value="0">Auto</option><option value="1">Manual</option></select>
+          </div>
+          <div id="ipv6LanTypeWrap" class="f6-field">
+            <label class="f6-lbl">Manual LAN IPv6</label>
+            <div class="f6-prefix-row">
+              <input type="text" required="required" name="ipv6LanIP" class="form-control validatebox f6-mono" maxlength="128" data-options='{"type": "ipv6"}'>
+              <span>/</span>
+              <input type="text" required="required" name="ipv6LanIPLen" class="form-control validatebox f6-mono f6-plen" maxlength="3" data-options='{"type": "num", "args":[1,128]}'>
+            </div>
+          </div>
+
+          <div class="f6-field">
+            <label class="f6-lbl" for="ipv6LanDhcpPrefixType">IPv6 LAN prefix</label>
+            <select id="ipv6LanDhcpPrefixType" name="ipv6LanDhcpPrefixType" class="form-control"><option value="0">Auto</option><option value="1">Manual</option></select>
+          </div>
+          <div id="ipv6LanDhcpPrefixTypeWrap" class="f6-field">
+            <label class="f6-lbl">Manual LAN Prefix</label>
+            <div class="f6-prefix-row">
+              <input type="text" required="required" name="ipv6LanDhcpPrefix" class="form-control validatebox f6-mono" maxlength="128" data-options='{"type": "ipv6Prefix"}'>
+              <span>/</span>
+              <input type="text" required="required" name="ipv6LanDhcpPrefixLen" class="form-control validatebox f6-mono f6-plen" maxlength="3" data-options='{"type": "num", "args":[1,128]}'>
+            </div>
+          </div>
+        </div>
+
+        <div class="f6-grid-2">
+          <div class="f6-field">
+            <label class="f6-lbl" for="ipv6LanDhcpEn">IPv6 DHCP</label>
+            <select id="ipv6LanDhcpEn" name="ipv6LanDhcpEn" class="form-control"><option value="1">Enable</option><option value="0">Disable</option></select>
+          </div>
+          <div class="f6-field">
+            <label class="f6-lbl" for="ipv6LanDnsType">IPv6 DNS</label>
+            <select id="ipv6LanDnsType" name="ipv6LanDnsType" class="form-control"><option value="0">Auto</option><option value="1">Manual</option></select>
+          </div>
+        </div>
+
+        <div id="dhcpWrap" class="f6-grid-3">
+          <div class="f6-field">
+            <label class="f6-lbl" for="ipv6LanDhcpType">IPv6 DHCP Type</label>
+            <select id="ipv6LanDhcpType" name="ipv6LanDhcpType" class="form-control"><option value="1">Auto</option><option value="0">Manual</option></select>
+          </div>
+          <div id="ipv6LanDhcpTypeWrap" class="f6-span-2 f6-grid-2">
+            <div class="f6-field">
+              <label class="f6-lbl">Start ID</label>
+              <input type="text" required="required" name="ipv6LanDhcpStartID" class="form-control validatebox f6-mono" maxlength="128" data-options='{"type": "ipv6"}'>
+            </div>
+            <div class="f6-field">
+              <label class="f6-lbl">End ID</label>
+              <input type="text" required="required" name="ipv6LanDhcpEndID" class="form-control validatebox f6-mono" maxlength="128" data-options='{"type": "ipv6"}'>
+            </div>
+          </div>
+        </div>
+
+        <div id="ipv6LanDnsTypeWrap" class="f6-grid-2">
+          <div class="f6-field">
+            <label class="f6-lbl">Preferred DNS</label>
+            <input type="text" required="required" name="ipv6LanDns1" class="form-control validatebox f6-mono" maxlength="128" data-options='{"type": "ipv6"}'>
+          </div>
+          <div class="f6-field">
+            <label class="f6-lbl">Alternate DNS</label>
+            <input type="text" name="ipv6LanDns2" class="form-control validatebox f6-mono" maxlength="128" data-options='{"type": "ipv6"}'>
+          </div>
+        </div>
+      </fieldset>
+    </form>
+
+    <form id="ipv6Status" class="form-horizontal f6-card">
+      <div class="f6-card-head">
+        <div class="f6-sec-title"><span class="f6-accent-bar"></span><h2>IPv6 Status</h2></div>
+      </div>
+      <fieldset class="f6-grid-3">
+        <div class="f6-kpi-mini"><div class="f6-lbl">Connection Type</div><div class="form-text f6-mono" id="conType" name="conType">- -</div></div>
+        <div class="f6-kpi-mini" id="wanExtend"><div class="f6-lbl">Wan IPv6 Address</div><div class="form-text f6-mono" id="wanAddr" name="wanAddr">- -</div></div>
+        <div class="f6-kpi-mini"><div class="f6-lbl">IPv6 Default Gateway</div><div class="form-text f6-mono" id="gateway" name="gateway">- -</div></div>
+        <div class="f6-kpi-mini" id="lanExtend"><div class="f6-lbl">LAN IPv6</div><div class="form-text f6-mono" id="lanAddr" name="lanAddr">- -</div></div>
+        <div class="f6-kpi-mini"><div class="f6-lbl">Preferred IPv6 DNS</div><div class="form-text f6-mono" id="preDNS" name="preDNS">- -</div></div>
+        <div class="f6-kpi-mini"><div class="f6-lbl">Alternative IPv6 DNS</div><div class="form-text f6-mono" id="altDNS" name="altDNS">- -</div></div>
+      </fieldset>
+    </form>
+  </div>
+</section>

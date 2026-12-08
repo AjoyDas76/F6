@@ -1,0 +1,234 @@
+<section class="container-fluid f6-page-stack">
+  <form id="macFilterWrap" class="form-horizontal f6-card">
+    <div class="f6-card-head">
+      <div>
+        <div class="f6-sec-title"><span class="f6-accent-bar"></span><h2>MAC Address Filter</h2></div>
+        <p class="f6-sec-sub">Endpoint <span class="f6-mono">/goform/getNAT</span> · Blacklist blocks listed MACs; Whitelist allows only listed MACs.</p>
+      </div>
+      <div>
+        <div class="f6-hidden-radios">
+          <input type="radio" id="macDeny" name="curFilterMode" value="deny">
+          <input type="radio" id="macPass" name="curFilterMode" value="pass">
+        </div>
+        <div class="f6-seg" data-radio-group="curFilterMode">
+          <button type="button" class="f6-seg-btn" data-radio-val="deny">Blacklist</button>
+          <button type="button" class="f6-seg-btn" data-radio-val="pass">Whitelist</button>
+        </div>
+      </div>
+    </div>
+    <fieldset class="f6-stack-sm">
+      <div id="f6MacQuickAdd" class="f6-quick-strip"></div>
+      <div class="table-responsive f6-table-box">
+        <table class="table f6-table">
+          <thead id="macFilterHead">
+            <tr>
+              <th id="filterModeDesc" class="col-xs-5">MAC Address</th>
+              <th class="col-xs-5">Remark (Optional)</th>
+              <th class="col-xs-2" style="text-align:center">Operation</th>
+            </tr>
+            <tr>
+              <td><input type="text" id="filterMac" class="form-control input-medium f6-mono" maxlength="17" placeholder="AA:BB:CC:DD:EE:FF"></td>
+              <td><input type="text" id="filterRemark" class="form-control input-medium" maxlength="63" placeholder="e.g. Living Room TV"></td>
+              <td style="text-align:center"><span class="operate icon-add f6-icon-btn" title="Add"></span></td>
+            </tr>
+          </thead>
+          <tbody id="macFilterBody"></tbody>
+        </table>
+      </div>
+    </fieldset>
+  </form>
+
+  <form id="protMapping" class="form-horizontal f6-card">
+    <div class="f6-card-head">
+      <div>
+        <div class="f6-sec-title"><span class="f6-accent-bar"></span><h2>Port Forwarding</h2></div>
+        <p class="f6-sec-sub">Endpoint <span class="f6-mono">/goform/getNAT</span> · Forward WAN ports to internal LAN hosts.</p>
+      </div>
+    </div>
+    <fieldset>
+      <div class="table-responsive f6-table-box">
+        <table class="table f6-table">
+          <thead id="portHead">
+            <tr>
+              <th class="col-xs-3">Internal IP Address</th>
+              <th class="col-xs-3">Internal Port</th>
+              <th class="col-xs-2">External Port</th>
+              <th class="col-xs-2">Protocol</th>
+              <th class="col-xs-2" style="text-align:center">Operation</th>
+            </tr>
+            <tr>
+              <td class="span-fixed"><input type="text" id="internalIP" class="form-control input-medium f6-mono" maxlength="15" placeholder="192.168.0.x"></td>
+              <td><span id="internalPort" class="dropdown input-medium" maxlength="5"></span></td>
+              <td><input type="text" id="externalPort" class="form-control input-small f6-mono" maxlength="5" placeholder="80"></td>
+              <td><select id="protocol" class="form-control input-small"><option value="both">Both</option><option value="tcp">TCP</option><option value="udp">UDP</option></select></td>
+              <td style="text-align:center"><span class="operate icon-add f6-icon-btn" title="Add"></span></td>
+            </tr>
+          </thead>
+          <tbody id="portTbody"></tbody>
+        </table>
+      </div>
+    </fieldset>
+  </form>
+
+  <form id="staticIPMapping" class="form-horizontal f6-card">
+    <div class="f6-card-head">
+      <div>
+        <div class="f6-sec-title"><span class="f6-accent-bar"></span><h2>IP-MAC Binding</h2></div>
+        <p class="f6-sec-sub">Reserve fixed LAN IPv4 addresses via ARP / DHCP binding.</p>
+      </div>
+    </div>
+    <fieldset>
+      <div class="table-responsive f6-table-box">
+        <table class="table f6-table">
+          <thead id="staticHead">
+            <tr>
+              <th class="col-xs-5">IP Address</th>
+              <th class="col-xs-5">MAC Address</th>
+              <th class="col-xs-2" style="text-align:center">Operation</th>
+            </tr>
+            <tr>
+              <td class="span-fixed"><input type="text" id="staticIp" class="form-control input-medium f6-mono" maxlength="15" placeholder="192.168.0.10"></td>
+              <td><input type="text" id="staticMac" class="form-control input-medium f6-mono" maxlength="17" placeholder="AA:BB:CC:DD:EE:FF"></td>
+              <td style="text-align:center"><span class="operate icon-add f6-icon-btn" title="Add"></span></td>
+            </tr>
+          </thead>
+          <tbody id="staticTbody"></tbody>
+        </table>
+      </div>
+    </fieldset>
+  </form>
+
+  <form class="form-horizontal f6-card" id="ddnsConfig">
+    <div class="f6-card-head">
+      <div>
+        <div class="f6-sec-title"><span class="f6-accent-bar"></span><h2>DDNS</h2></div>
+        <p class="f6-sec-sub">Dynamic DNS hostname updates for remote access.</p>
+      </div>
+      <div>
+        <div class="f6-hidden-radios">
+          <input type="radio" id="ddnsEnable" name="ddnsEn" value="true">
+          <input type="radio" id="ddnsDisable" name="ddnsEn" value="false">
+        </div>
+        <div class="f6-seg" data-radio-group="ddnsEn">
+          <button type="button" class="f6-seg-btn" data-radio-val="true">Enable</button>
+          <button type="button" class="f6-seg-btn" data-radio-val="false">Disable</button>
+        </div>
+      </div>
+    </div>
+    <fieldset id="ddnsWrap" class="none">
+      <div class="f6-grid-2">
+        <div class="f6-field">
+          <div class="f6-lbl-row">
+            <label class="f6-lbl" for="ddnsServiceName">Service Provider</label>
+            <a href="#" id="register" class="f6-link">Register Now</a>
+          </div>
+          <select class="form-control" id="ddnsServiceName" name="ddnsServiceName">
+            <option value="oray.com">oray.com</option>
+            <option value="no-ip.com">no-ip.com</option>
+            <option value="dyn.com">dyn.com</option>
+          </select>
+        </div>
+        <div class="f6-field" id="ddnsDomain">
+          <label class="f6-lbl" for="ddnsServer">DDNS Host Name</label>
+          <input type="text" name="ddnsServer" id="ddnsServer" class="form-control validatebox f6-mono" maxlength="64" data-options='{"type": "domain"}' required="required">
+        </div>
+        <div class="f6-field">
+          <label class="f6-lbl" for="ddnsUser">DDNS Username</label>
+          <input type="text" name="ddnsUser" id="ddnsUser" class="form-control validatebox" maxlength="64" data-options='{"type": "ddns"}' required="required">
+        </div>
+        <div class="f6-field">
+          <label class="f6-lbl" for="ddnsPwd">DDNS Password</label>
+          <div class="f6-pwd-wrap">
+            <input type="password" name="ddnsPwd" id="ddnsPwd" class="form-control validatebox pwd-input" data-options='{"type": "ddns"}' required="required" maxlength="64">
+            <label class="icon-eyes vis-eyes icon-eye-open none"></label>
+            <label class="icon-eyes invis-eyes icon-eye-close"></label>
+          </div>
+        </div>
+      </div>
+      <div class="f6-sub-tile" style="margin-top:12px">
+        <span class="f6-lbl" id="ddnsConnectionStatusInfo" style="margin:0">Connection Status</span>
+        <span id="ddnsStatus" class="f6-chip f6-mono">Disconnected</span>
+      </div>
+    </fieldset>
+  </form>
+
+  <div class="f6-grid-3">
+    <form id="dmzHost" class="form-horizontal f6-card f6-bento-card">
+      <div class="f6-card-head" style="margin-bottom:8px">
+        <div>
+          <div class="f6-sec-title"><span class="f6-accent-bar"></span><h2>DMZ Host</h2></div>
+          <p class="f6-sec-sub">Expose one LAN IP to WAN traffic</p>
+        </div>
+        <div>
+          <div class="f6-hidden-radios">
+            <input type="radio" id="dmzEnable" name="dmzEn" value="true">
+            <input type="radio" id="dmzDisable" name="dmzEn" value="false">
+          </div>
+          <div class="f6-seg" data-radio-group="dmzEn">
+            <button type="button" class="f6-seg-btn" data-radio-val="true">Enable</button>
+            <button type="button" class="f6-seg-btn" data-radio-val="false">Disable</button>
+          </div>
+        </div>
+      </div>
+      <div id="dmzWrap" class="none f6-field">
+        <label class="f6-lbl" for="dmzHostIP">Host IP</label>
+        <input type="text" class="form-control validatebox f6-mono" id="dmzHostIP" name="dmzHostIP" data-options='{"type": "ip"}' required="required" maxlength="15">
+        <input type="text" style="display:none">
+      </div>
+    </form>
+
+    <form id="upnp" class="form-horizontal f6-card f6-bento-card">
+      <div class="f6-card-head" style="margin-bottom:0">
+        <div>
+          <div class="f6-sec-title"><span class="f6-accent-bar"></span><h2>UPNP</h2></div>
+          <p class="f6-sec-sub">Allow trusted LAN apps to auto-open ports</p>
+        </div>
+        <div>
+          <div class="f6-hidden-radios">
+            <input type="radio" id="upnpEnable" name="upnpEn" value="true">
+            <input type="radio" id="upnpDisable" name="upnpEn" value="false">
+          </div>
+          <div class="f6-seg" data-radio-group="upnpEn">
+            <button type="button" class="f6-seg-btn" data-radio-val="true">Enable</button>
+            <button type="button" class="f6-seg-btn" data-radio-val="false">Disable</button>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <form id="pingWan" class="form-horizontal f6-card f6-bento-card">
+      <div class="f6-card-head" style="margin-bottom:0">
+        <div>
+          <div class="f6-sec-title"><span class="f6-accent-bar"></span><h2>PING WAN</h2></div>
+          <p class="f6-sec-sub">Reply to external ICMP echo requests</p>
+        </div>
+        <div>
+          <div class="f6-hidden-radios">
+            <input type="radio" id="pingEnable" name="pingEn" value="true">
+            <input type="radio" id="pingDisable" name="pingEn" value="false">
+          </div>
+          <div class="f6-seg" data-radio-group="pingEn">
+            <button type="button" class="f6-seg-btn" data-radio-val="true">Enable</button>
+            <button type="button" class="f6-seg-btn" data-radio-val="false">Disable</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <form id="apIsolation" class="form-horizontal f6-card none">
+    <div class="f6-card-head" style="margin-bottom:0">
+      <div class="f6-sec-title"><span class="f6-accent-bar"></span><h2>AP Isolation</h2></div>
+      <div>
+        <div class="f6-hidden-radios">
+          <input type="radio" id="apIsolationOn" name="apIsolationEn" value="true">
+          <input type="radio" id="apIsolationOff" name="apIsolationEn" value="false">
+        </div>
+        <div class="f6-seg" data-radio-group="apIsolationEn">
+          <button type="button" class="f6-seg-btn" data-radio-val="true">Enable</button>
+          <button type="button" class="f6-seg-btn" data-radio-val="false">Disable</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</section>

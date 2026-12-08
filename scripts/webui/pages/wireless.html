@@ -1,0 +1,220 @@
+<section class="container-fluid f6-page-stack">
+  <form id="wireless" class="form-horizontal f6-page-stack">
+    <div class="f6-card">
+      <div class="f6-card-head">
+        <div>
+          <div class="f6-sec-title"><span class="f6-accent-bar"></span><h2>WiFi Name and Password</h2></div>
+          <p class="f6-sec-sub">Main family network, standard 2.4 GHz broadcast.</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="f6-lbl" style="margin:0">WiFi On/Off</span>
+          <span id="wifiEn" class="switch icon-toggle-on"></span>
+        </div>
+      </div>
+
+      <div id="wifiWrap" class="none">
+        <fieldset>
+          <div class="f6-grid-3">
+            <div class="f6-field">
+              <label class="f6-lbl" for="wifiSSID">WiFi Name</label>
+              <input type="text" name="wifiSSID" id="wifiSSID" class="form-control validatebox" maxlength="32" required="required" data-options='{"type":"ssid"}' placeholder="WiFi Name">
+              <div class="f6-inline-check">
+                <label class="f6-check-pill" for="wifiHideSSID">
+                  <input type="checkbox" name="wifiHideSSID" id="wifiHideSSID" value="true">
+                  <span>Hide WiFi</span>
+                </label>
+                <span id="helpTips" class="f6-help-dot" title="If a WiFi network is hidden, wireless devices cannot detect the signal of the network.">?</span>
+                <div id="hideSSIDTips" class="wifi-tips none"><span>If a WiFi network is hidden, wireless devices cannot detect the signal of the network.</span></div>
+              </div>
+            </div>
+
+            <div class="f6-field">
+              <label class="f6-lbl" for="wifiPwd">WiFi Password</label>
+              <div class="f6-pwd-wrap">
+                <input type="password" name="wifiPwd" id="wifiPwd" class="form-control validatebox pwd-input" required maxlength="63" placeholder="WiFi Password" data-options='{"type":"ssidPasword","args":[8, 63]}'>
+                <label class="icon-eyes vis-eyes icon-eye-open none"></label>
+                <label class="icon-eyes invis-eyes icon-eye-close"></label>
+              </div>
+            </div>
+
+            <div class="f6-field">
+              <label class="f6-lbl" for="wifiSecurityMode">Security Mode</label>
+              <select id="wifiSecurityMode" class="form-control">
+                <option value="none">None</option>
+                <option value="wpa-psk">WPA-PSK</option>
+                <option value="wpa2-psk">WPA2-PSK</option>
+                <option value="wpa&wpa2">WPA/WPA2-PSK Mixed</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+
+    <div id="wifiParamWrap">
+      <div id="wifiParam" class="f6-card">
+        <div class="f6-card-head">
+          <div class="f6-sec-title"><span class="f6-accent-bar"></span><h2>Wireless Parameters</h2></div>
+          <span class="f6-chip f6-mono">2.4 GHz</span>
+        </div>
+        <fieldset>
+          <div class="f6-grid-3">
+            <div class="f6-field">
+              <label class="f6-lbl" for="wifiMode">Network Mode</label>
+              <select id="wifiMode" name="wifiMode" class="form-control">
+                <option value="bgn">11b/g/n</option>
+                <option value="bg">11b/g</option>
+                <option value="g">11g</option>
+                <option value="b">11b</option>
+              </select>
+            </div>
+            <div class="f6-field">
+              <div class="f6-lbl-row">
+                <label class="f6-lbl" for="wifiChannel">Wireless Channel</label>
+                <span class="f6-chip f6-mono cur-channel"><span id="wifiChannelCurrent">7</span></span>
+              </div>
+              <select id="wifiChannel" name="wifiChannel" class="form-control"></select>
+            </div>
+            <div class="f6-field">
+              <div class="f6-lbl-row">
+                <label class="f6-lbl" for="wifiBandwidth">Wireless Bandwidth</label>
+                <span class="f6-chip f6-mono cur-bandWidth"><span id="wifiBandwidthCurrent">20 MHz</span></span>
+              </div>
+              <select id="wifiBandwidth" name="wifiBandwidth" class="form-control">
+                <option value="Auto">Auto</option>
+                <option value="20">20MHz</option>
+                <option value="40">40MHz</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="wifiSignal" class="f6-sub-row">
+            <span class="f6-lbl" style="margin:0">Signal Strength</span>
+            <div class="f6-hidden-radios">
+              <input type="radio" id="wifiPowerLow" name="wifiPower" value="low">
+              <span id="wifiPowerNormalWrap"><input type="radio" id="wifiPowerNormal" name="wifiPower" value="normal"></span>
+              <input type="radio" id="wifiPowerHigh" name="wifiPower" value="high">
+            </div>
+            <div class="f6-seg" data-radio-group="wifiPower">
+              <button type="button" class="f6-seg-btn" data-radio-val="low">Low</button>
+              <button type="button" class="f6-seg-btn" data-radio-val="normal">Normal</button>
+              <button type="button" class="f6-seg-btn" data-radio-val="high">High</button>
+            </div>
+          </div>
+          <div id="f6SpectrumBox" class="f6-spectrum-box"></div>
+        </fieldset>
+      </div>
+    </div>
+
+    <div id="multiSSID" class="f6-card none">
+      <div class="f6-card-head">
+        <div>
+          <div class="f6-sec-title"><span class="f6-accent-bar"></span><h2>Multi SSID and Password</h2></div>
+          <p class="f6-sec-sub">Isolated visitor network with instant scan-to-connect QR code.</p>
+        </div>
+        <div class="f6-hidden-radios">
+          <input type="radio" id="multiWifiEnb" name="multiWifiEn" value="1">
+          <input type="radio" id="multiWifiDis" name="multiWifiEn" value="0">
+        </div>
+        <div class="f6-seg" data-radio-group="multiWifiEn">
+          <button type="button" class="f6-seg-btn" data-radio-val="1">Enable</button>
+          <button type="button" class="f6-seg-btn" data-radio-val="0">Disable</button>
+        </div>
+      </div>
+      <div id="multiCfg" class="none">
+        <fieldset>
+          <div class="f6-grid-2">
+            <div class="f6-field">
+              <label class="f6-lbl" for="multiWifiSSID">WiFi Name</label>
+              <input type="text" id="multiWifiSSID" name="multiWifiSSID" class="form-control validatebox" maxlength="32" required="required" data-options='{"type":"ssid"}'>
+            </div>
+            <div class="f6-field">
+              <label class="f6-lbl" for="multiWifiPwd">WiFi Password</label>
+              <div class="f6-pwd-wrap">
+                <input type="password" id="multiWifiPwd" name="multiWifiPwd" class="form-control validatebox pwd-input" maxlength="63" data-options='{"type":"ssidPasword","args":[8,63]}'>
+                <label class="icon-eyes vis-eyes icon-eye-open none"></label>
+                <label class="icon-eyes invis-eyes icon-eye-close"></label>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+
+    <div class="f6-grid-2">
+      <div id="wifiScheduleWrap" class="f6-card">
+        <div class="f6-card-head">
+          <div class="f6-sec-title"><span class="f6-accent-bar"></span><h2>WiFi Schedule</h2></div>
+          <div class="f6-hidden-radios">
+            <input type="radio" id="wifiScheduleEn" name="wifiTimeEn" value="true">
+            <input type="radio" id="wifiScheduleDis" name="wifiTimeEn" value="false">
+          </div>
+          <div class="f6-seg" data-radio-group="wifiTimeEn">
+            <button type="button" class="f6-seg-btn" data-radio-val="true">Enable</button>
+            <button type="button" class="f6-seg-btn" data-radio-val="false">Disable</button>
+          </div>
+        </div>
+        <div id="wifiScheduleCfg">
+          <fieldset>
+            <div class="f6-field" style="margin-bottom:12px">
+              <label class="f6-lbl">Turn Off During</label>
+              <div class="f6-time-row">
+                <select id="startHour" class="form-control input-mini"><option value="00">00</option></select><span>:</span>
+                <select id="startMin" class="form-control input-mini"><option value="00">00</option></select><span>~</span>
+                <select id="endHour" class="form-control input-mini"><option value="00">00</option></select><span>:</span>
+                <select id="endMin" class="form-control input-mini"><option value="00">00</option></select>
+              </div>
+            </div>
+            <div class="f6-field">
+              <label class="f6-lbl">Repeat</label>
+              <div class="f6-day-pills">
+                <label class="f6-day-pill" for="day0"><input type="checkbox" id="day0" value="ALL"><span>Everyday</span></label>
+                <label class="f6-day-pill" for="day1"><input type="checkbox" id="day1" value="Mon"><span>Mon.</span></label>
+                <label class="f6-day-pill" for="day2"><input type="checkbox" id="day2" value="Tue"><span>Tue.</span></label>
+                <label class="f6-day-pill" for="day3"><input type="checkbox" id="day3" value="Wed"><span>Wed.</span></label>
+                <label class="f6-day-pill" for="day4"><input type="checkbox" id="day4" value="Thu"><span>Thu.</span></label>
+                <label class="f6-day-pill" for="day5"><input type="checkbox" id="day5" value="Fri"><span>Fri.</span></label>
+                <label class="f6-day-pill" for="day6"><input type="checkbox" id="day6" value="Sat"><span>Sat.</span></label>
+                <label class="f6-day-pill" for="day7"><input type="checkbox" id="day7" value="Sun"><span>Sun.</span></label>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+
+      <div id="wpsWrap" class="none">
+        <div id="wps" class="f6-card" style="height:100%">
+          <div class="f6-card-head">
+            <div class="f6-sec-title"><span class="f6-accent-bar"></span><h2>WPS</h2></div>
+            <div class="f6-hidden-radios">
+              <input type="radio" id="wpsEnable" name="wpsEn" value="true">
+              <input type="radio" id="wpsDisable" name="wpsEn" value="false">
+            </div>
+            <div class="f6-seg" data-radio-group="wpsEn">
+              <button type="button" class="f6-seg-btn" data-radio-val="true">Enable</button>
+              <button type="button" class="f6-seg-btn" data-radio-val="false">Disable</button>
+            </div>
+          </div>
+          <div id="wpsCfg">
+            <fieldset style="display:flex;flex-direction:column;gap:12px">
+              <div class="f6-sub-tile">
+                <div>
+                  <div class="f6-sub-title">PBC Mode</div>
+                  <div class="f6-sec-sub">Click this button or press the WPS/RESET button.</div>
+                </div>
+                <button type="button" id="wpsPBC" class="btn f6-btn-teal">PBC</button>
+              </div>
+              <div class="f6-sub-tile">
+                <div>
+                  <div class="f6-sub-title">PIN Mode</div>
+                  <div class="f6-sec-sub">Enter this PIN on the device to be connected.</div>
+                </div>
+                <span id="wpsPIN" class="f6-chip f6-mono" style="font-size:13px;font-weight:700"></span>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</section>

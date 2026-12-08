@@ -1,0 +1,278 @@
+<section class="container-fluid f6-page-stack">
+  <div class="f6-grid-2">
+    <form class="form-horizontal f6-card" id="loginPwd">
+      <div class="f6-card-head">
+        <div class="f6-sec-title"><span class="f6-accent-bar"></span><h2>Login Password</h2></div>
+      </div>
+      <fieldset class="f6-stack-sm">
+        <div class="f6-field none" id="oldPwdWrap">
+          <label class="f6-lbl" for="oldPwd">Old Password</label>
+          <div class="f6-pwd-wrap">
+            <input type="password" id="oldPwd" name="oldPwd" class="form-control pwd-input" maxlength="32" data-options='{"type": "pwd", "args":[5,32]}'>
+            <label class="icon-eyes vis-eyes icon-eye-open none"></label>
+            <label class="icon-eyes invis-eyes icon-eye-close"></label>
+          </div>
+        </div>
+        <div class="f6-grid-2">
+          <div class="f6-field">
+            <label class="f6-lbl" for="newPwd">New Password</label>
+            <div class="f6-pwd-wrap">
+              <input type="password" id="newPwd" name="newPwd" class="form-control validatebox pwd-input" maxlength="32" data-options='{"type": "pwd", "args":[5,32]}'>
+              <label class="icon-eyes vis-eyes icon-eye-open none"></label>
+              <label class="icon-eyes invis-eyes icon-eye-close"></label>
+            </div>
+          </div>
+          <div class="f6-field">
+            <label class="f6-lbl" for="cfmPwd">Confirm Password</label>
+            <div class="f6-pwd-wrap">
+              <input type="password" id="cfmPwd" name="cfmPwd" class="form-control validatebox pwd-input" maxlength="32" data-options='{"type": "pwd", "args":[5,32]}'>
+              <label class="icon-eyes vis-eyes icon-eye-open none"></label>
+              <label class="icon-eyes invis-eyes icon-eye-close"></label>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+    </form>
+
+    <form class="form-horizontal f6-card" id="wanParam">
+      <div class="f6-card-head">
+        <div class="f6-sec-title"><span class="f6-accent-bar"></span><h2>WAN Parameters</h2></div>
+      </div>
+      <fieldset class="f6-stack-sm">
+        <div class="f6-grid-2">
+          <div class="f6-field">
+            <div class="f6-lbl-row"><label class="f6-lbl" for="wanMTU">MTU</label><span class="f6-sec-sub">Do not change if unnecessary.</span></div>
+            <span id="wanMTU" class="dropdown validatebox" required="required" data-options='{"type":"num", "args":[576, 1500]}'></span>
+          </div>
+          <div class="f6-field wanSpeedWrap">
+            <div class="f6-lbl-row"><label class="f6-lbl" for="wanSpeed">WAN Speed</label><span class="f6-chip f6-mono" id="wanSpeedCurrent">100 Mbps full duplex</span></div>
+            <select id="wanSpeed" name="wanSpeed" class="form-control">
+              <option value="Auto">Auto-negotiation</option>
+              <option value="100">100 Mbps full duplex</option>
+              <option value="-100">100 Mbps half duplex</option>
+              <option value="10">10 Mbps full duplex</option>
+              <option value="-10">10 Mbps half duplex</option>
+            </select>
+          </div>
+        </div>
+        <div class="f6-grid-2">
+          <div class="f6-field">
+            <label class="f6-lbl" for="macClone">Clone MAC Address</label>
+            <select id="macClone" name="macClone" class="form-control">
+              <option value="default">Restore Default MAC</option>
+              <option value="clone">Clone Local Host MAC</option>
+              <option value="manual">Manual</option>
+            </select>
+          </div>
+          <div class="f6-field">
+            <label class="f6-lbl" for="macCurrentWan">MAC Address</label>
+            <p id="macCurrenWrap" class="f6-chip f6-mono none" style="padding:8px 10px">Local Host's MAC: C8:C8:C8:C8:C8:C8</p>
+            <input type="text" class="validatebox form-control f6-mono none" id="macCurrentWan" required="required" maxlength="17" data-options='{"type":"mac"}'>
+          </div>
+        </div>
+      </fieldset>
+    </form>
+  </div>
+
+  <form class="form-horizontal f6-card" id="lanParame">
+    <div class="f6-card-head">
+      <div>
+        <div class="f6-sec-title"><span class="f6-accent-bar"></span><h2>LAN Parameters</h2></div>
+        <p class="help-block f6-sec-sub" style="margin:4px 0 0">If this function is disabled, the router stops assigning IP addresses to clients.</p>
+      </div>
+      <label class="f6-check-pill" for="dhcpEn"><input type="checkbox" id="dhcpEn" name="dhcpEn" value="true"><span>DHCP Server</span></label>
+    </div>
+    <fieldset class="f6-stack-sm">
+      <div class="f6-grid-2">
+        <div class="f6-field">
+          <label class="f6-lbl" for="lanIP">LAN IP Address</label>
+          <input type="text" id="lanIP" name="lanIP" class="form-control validatebox f6-mono" maxlength="15" required="required" data-options='{"type":"ip"}'>
+        </div>
+        <div class="f6-field">
+          <label class="f6-lbl" for="lanMask">Subnet Mask</label>
+          <input type="text" id="lanMask" name="lanMask" class="form-control validatebox f6-mono" maxlength="15" required="required" data-options='{"type":"lanMaskExt"}'>
+        </div>
+      </div>
+      <div id="dnsWrap" class="none f6-grid-4">
+        <div class="f6-field">
+          <label class="f6-lbl" for="lanDhcpStartIP">Start IP Address</label>
+          <div class="f6-ipnet-row"><span class="ipNet">192.168.0.</span><input type="text" id="lanDhcpStartIP" name="lanDhcpStartIP" class="form-control validatebox input-mini f6-mono" maxlength="15" required="required" data-options='{"type":"num", "args":[1,254]}'></div>
+        </div>
+        <div class="f6-field">
+          <label class="f6-lbl" for="lanDhcpEndIP">End IP Address</label>
+          <div class="f6-ipnet-row"><span class="ipNet">192.168.0.</span><input type="text" id="lanDhcpEndIP" name="lanDhcpEndIP" class="form-control validatebox input-mini f6-mono" maxlength="15" required="required" data-options='{"type":"num", "args":[1,254]}'></div>
+        </div>
+        <div class="f6-field">
+          <label class="f6-lbl" for="lanDns1">Preferred DNS Server</label>
+          <input type="text" id="lanDns1" name="lanDns1" class="form-control validatebox f6-mono" maxlength="15" required="required" data-options='{"type":"ip"}'>
+        </div>
+        <div class="f6-field">
+          <label class="f6-lbl" for="lanDns2">Alternate DNS Server</label>
+          <input type="text" id="lanDns2" name="lanDns2" class="form-control validatebox f6-mono" maxlength="15" data-options='{"type":"ip"}'>
+        </div>
+      </div>
+    </fieldset>
+  </form>
+
+  <div class="f6-grid-2">
+    <form class="form-horizontal f6-card" id="remoteWeb">
+      <div class="f6-card-head">
+        <div>
+          <div class="f6-sec-title"><span class="f6-accent-bar"></span><h2>Remote Web-based Management</h2></div>
+          <p class="help-block f6-sec-sub" style="margin:4px 0 0">If this function is enabled, you can manage the router through the internet.</p>
+        </div>
+        <label class="f6-check-pill" for="remoteWebEn"><input type="checkbox" id="remoteWebEn" name="remoteWebEn" value="true"><span>Enable</span></label>
+      </div>
+      <fieldset id="remoteWrap" class="none f6-grid-3">
+        <div class="f6-field">
+          <label class="f6-lbl" for="remoteWebType">Management IP Address</label>
+          <select class="form-control" id="remoteWebType" name="remoteWebType"><option value="any">All</option><option value="specified">Specific</option></select>
+        </div>
+        <div class="f6-field">
+          <label class="f6-lbl" for="remoteWebIP">Allowed IP</label>
+          <input type="text" name="remoteWebIP" id="remoteWebIP" class="form-control validatebox f6-mono" maxlength="15" required="required" data-options='{"type":"ip"}'>
+        </div>
+        <div class="f6-field">
+          <label class="f6-lbl" for="remoteWebPort">Port</label>
+          <input type="text" id="remoteWebPort" name="remoteWebPort" class="form-control validatebox f6-mono" maxlength="5" required data-options='{"type":"num","args":[1,65534]}'>
+        </div>
+      </fieldset>
+    </form>
+
+    <form class="form-horizontal f6-card" id="timeSet">
+      <div class="f6-card-head">
+        <div>
+          <div class="f6-sec-title"><span class="f6-accent-bar"></span><h2>Date &amp; Time</h2></div>
+          <p class="help-block f6-sec-sub" id="internetTips" style="margin:4px 0 0">The current date and time have been synchronized with those of the internet.</p>
+        </div>
+        <span id="sysTimecurrentTime" class="f6-chip f6-mono">2015-3-9 19:43:25</span>
+      </div>
+      <fieldset>
+        <div class="f6-field">
+          <label class="f6-lbl" for="sysTimeZone">Time Zone</label>
+          <select id="sysTimeZone" name="sysTimeZone" class="form-control">
+            <option value="0">(GMT-12:00)West of International Date Line</option>
+            <option value="1">(GMT-11:00)Midway Island, Samoa</option>
+            <option value="2">(GMT-10:00)Hawaii, Honolulu</option>
+            <option value="3">(GMT-09:00)Alaska</option>
+            <option value="4">(GMT-08:00)Pacific Time</option>
+            <option value="5">(GMT-07:00)Mountain Time</option>
+            <option value="6">(GMT-07:00)Chihuahua, La Paz, Mazatlan</option>
+            <option value="7">(GMT-07:00)Arizona</option>
+            <option value="8">(GMT-06:00)Central Time</option>
+            <option value="9">(GMT-06:00)Guadalajara, Mexico City, Monterrey</option>
+            <option value="10">(GMT-05:00)Eastern Time</option>
+            <option value="11">(GMT-05:00)Indiana</option>
+            <option value="12">(GMT-05:00)Bogota, Lima, Quito</option>
+            <option value="13">(GMT-04:30)Caracas, La Paz</option>
+            <option value="14">(GMT-04:00)Atlantic Time</option>
+            <option value="15">(GMT-04:00)Manaus</option>
+            <option value="16">(GMT-03:30)Newfoundland and Labrador</option>
+            <option value="17">(GMT-03:00)Brasilia Asia</option>
+            <option value="18">(GMT-03:00)Greenland</option>
+            <option value="19">(GMT-03:00)Buenos Aires, Georgetown</option>
+            <option value="20">(GMT-02:00)Atlantic</option>
+            <option value="21">(GMT-01:00)Azores</option>
+            <option value="22">(GMT-01:00)Cape Verde Islands</option>
+            <option value="23">(GMT)Greenwich Mean Time</option>
+            <option value="24">(GMT)Casablanca , Monrovia</option>
+            <option value="25">(GMT+01:00)Belgrade, Bratislava, Budapest, Ljubljana, Prague</option>
+            <option value="26">(GMT+01:00)Sarajevo, Skopje, Warsaw, Zagreb</option>
+            <option value="27">(GMT+01:00)Brussels, Copenhagen, Madrid, Paris</option>
+            <option value="28">(GMT+01:00)West Africa</option>
+            <option value="29">(GMT+01:00)Amsterdam, Berlin, Bern, Rome, Stockholm, Vienna</option>
+            <option value="30">(GMT+02:00)Athens, Bucharest, Istanbul</option>
+            <option value="31">(GMT+02:00)Minsk</option>
+            <option value="32">(GMT+02:00)Cairo</option>
+            <option value="33">(GMT+02:00)Helsinki, Kyiv, Riga, Sofia, Tallinn, Vilnius</option>
+            <option value="34">(GMT+02:00)Jerusalem</option>
+            <option value="35">(GMT+02:00)Windhoek</option>
+            <option value="36">(GMT+02:00)Harare, Pretoria</option>
+            <option value="37">(GMT+03:00)Moscow, St. Petersburg, Volgograd</option>
+            <option value="38">(GMT+03:00)Kuwait, Riyadh</option>
+            <option value="39">(GMT+03:00)Baghdad</option>
+            <option value="40">(GMT+03:00)Nairobi</option>
+            <option value="41">(GMT+03:30)Tehran</option>
+            <option value="42">(GMT+04:00)Abu Dhabi, Muscat</option>
+            <option value="43">(GMT+04:00)Baku</option>
+            <option value="44">(GMT+04:00)Yerevan</option>
+            <option value="45">(GMT+04:00)Tbilisi</option>
+            <option value="46">(GMT+04:30)Kabul</option>
+            <option value="47">(GMT+05:00)Islamabad, Karachi, Tashkent</option>
+            <option value="48">(GMT+05:00)Yekaterinburg</option>
+            <option value="49">(GMT+05:30)Chennai, Kolkata, Mumbai, New Delhi</option>
+            <option value="50">(GMT+05:45)Kathmandu</option>
+            <option value="51">(GMT+06:00)Astana, Dhaka</option>
+            <option value="52">(GMT+06:00)Almaty, Novosibirsk</option>
+            <option value="53">(GMT+06:00)Colombo</option>
+            <option value="54">(GMT+06:30)Yangon</option>
+            <option value="55">(GMT+07:00)Krasnoyarsk</option>
+            <option value="56">(GMT+07:00)Bangkok, Hanoi, Jakarta</option>
+            <option value="57">(GMT+08:00)Beijing, Chongqing, Hong Kong, Urumqi</option>
+            <option value="58">(GMT+08:00)Irkutsk grams, Ulaanbaatar</option>
+            <option value="59">(GMT+08:00)Kuala Lumpur, Singapore</option>
+            <option value="60">(GMT+08:00)Perth</option>
+            <option value="61">(GMT+09:00)Yakutsk</option>
+            <option value="62">(GMT+09:00)Osaka, Sapporo, Tokyo</option>
+            <option value="63">(GMT+09:00)Seoul</option>
+            <option value="64">(GMT+09:30)Darwin</option>
+            <option value="65">(GMT+09:30)Adelaide</option>
+            <option value="66">(GMT+10:00)Brisbane</option>
+            <option value="67">(GMT+10:00)Canberra, Melbourne Sydney</option>
+            <option value="68">(GMT+10:00)Guam, Port Moresby</option>
+            <option value="69">(GMT+10:00)Vladivostok</option>
+            <option value="70">(GMT+10:00)Hobart</option>
+            <option value="71">(GMT+11:00)Magadan, Solomon Islands, New Caledonia and more</option>
+            <option value="72">(GMT+12:00)Fiji Islands, Kamchatka Peninsula, the Marshall Islands</option>
+            <option value="73">(GMT+12:00)Auckland , Wellington</option>
+            <option value="74">(GMT+13:00)Nuku'alofa</option>
+          </select>
+        </div>
+      </fieldset>
+    </form>
+  </div>
+
+  <div class="form-horizontal f6-card" id="deviceManage">
+    <div class="f6-card-head">
+      <div>
+        <div class="f6-sec-title"><span class="f6-accent-bar"></span><h2>Device Management</h2></div>
+        <p class="f6-sec-sub">Backup configuration, export diagnostics, upgrade firmware, or reset hardware.</p>
+      </div>
+      <span class="f6-chip f6-mono">Firmware: <span id="firmwareVision"></span></span>
+    </div>
+    <div class="fieldset f6-grid-2">
+      <div class="f6-sub-tile" style="flex-direction:column;align-items:stretch;gap:12px">
+        <div class="f6-sub-title">Backup, Restore &amp; Power</div>
+        <div class="f6-head-actions">
+          <form name="exportCfgfrm" method="post" action="/goform/exportConfig" style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" name="exportConfig" id="exportConfig" class="btn f6-btn-ghost">Backup</button>
+            <div class="file" style="position:relative;display:inline-flex"><button type="button" name="inport" id="inport" class="btn f6-btn-ghost">Restore</button></div>
+          </form>
+          <form name="rebootfrm" method="post" action="/goform/sysReboot"><button type="button" name="reboot" id="reboot" class="btn f6-btn-ghost">Reboot</button></form>
+          <form name="restorefrm" method="post" action="/goform/sysRestore"><button type="button" name="reboot" id="restore" class="btn f6-btn-danger">Reset</button></form>
+        </div>
+      </div>
+
+      <div class="f6-sub-tile" style="flex-direction:column;align-items:stretch;gap:12px">
+        <div class="f6-sub-title">Firmware Upgrade &amp; System Log</div>
+        <div class="f6-head-actions">
+          <form name="upgradefrm" id="upgradefrm" method="post" action="cgi-bin/upgrade" enctype="multipart/form-data" style="display:flex;gap:8px;flex-wrap:wrap">
+            <div class="file" style="position:relative;display:inline-flex"><button type="button" name="upgrade" id="upgrade" class="btn f6-btn-teal">Local Upgrade</button></div>
+            <div class="file"><button type="button" name="onlineUpgradeBtn" id="onlineUpgradeBtn" class="btn f6-btn-ghost">Online Upgrade</button></div>
+          </form>
+          <form name="restorefrm" method="post" action="/goform/exportSysLog">
+            <button type="button" name="export" id="export" class="btn f6-btn-ghost">Export</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="f6-sub-tile" style="margin-top:12px">
+      <div>
+        <div class="f6-sub-title">Automatic Maintenance</div>
+        <div class="help-block f6-sec-sub" id="reminder" style="margin:2px 0 0"></div>
+      </div>
+      <label class="f6-check-pill" for="autoMaintenanceEn"><input type="checkbox" name="autoMaintenanceEn" id="autoMaintenanceEn" value="true"><span>Enable</span></label>
+    </div>
+  </div>
+</section>
