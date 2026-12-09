@@ -21,6 +21,9 @@ var HAS_NAV_FOOTER = !0,
   var alertedMacs = {};
   var cachedClients = [];
   var cachedHostMac = "";
+  var cachedUptimeStr = "";
+  var liveRealDlKbps = 0;
+  var liveRealUlKbps = 0;
   var dlHist = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
   var ulHist = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
   var hoverIdx = -1;
@@ -513,20 +516,40 @@ var HAS_NAV_FOOTER = !0,
 
   function parseSpeedKbps(valId) {
     var el = document.getElementById(valId);
-    if (!el) return 0;
-    var num = parseFloat(el.textContent) || 0;
-    var unitEl = el.parentNode ? el.parentNode.querySelector("small") : null;
-    var u = unitEl ? unitEl.textContent : "";
-    return u.indexOf("MB") !== -1 ? num * 1024 : num;
+    var num = el ? parseFloat(el.textContent) || 0 : 0;
+    var unitEl = el ? (el.nextElementSibling || (el.parentNode ? el.parentNode.querySelector("small") : null)) : null;
+    var u = unitEl ? (unitEl.textContent || "") : "";
+    var domKbps = u.indexOf("MB") !== -1 ? num * 1024 : num;
+    if (domKbps > 0) return domKbps;
+
+    var cachedApi = valId === "statusDownSpeed" ? liveRealDlKbps : liveRealUlKbps;
+    if (cachedApi > 0) return cachedApi;
+
+    if (cachedClients && cachedClients.length) {
+      var field = valId === "statusDownSpeed" ? "qosListDownSpeed" : "qosListUpSpeed";
+      var sum = 0;
+      for (var i = 0; i < cachedClients.length; i++) {
+        sum += parseFloat(cachedClients[i][field]) || 0;
+      }
+      if (sum > 0) return sum;
+    }
+    return 0;
   }
 
   function formatSpeedParts(valId) {
     var el = document.getElementById(valId);
-    if (!el) return { v: "0.0", u: "KB/s" };
-    var num = (el.textContent || "0.0").trim();
-    var unitEl = el.parentNode ? el.parentNode.querySelector("small") : null;
-    var u = unitEl ? (unitEl.textContent || "KB/s").trim() : "KB/s";
-    return { v: num || "0.0", u: u || "KB/s" };
+    var rawNum = el ? (el.textContent || "").trim() : "";
+    var parsedDom = parseFloat(rawNum) || 0;
+    var unitEl = el ? (el.nextElementSibling || (el.parentNode ? el.parentNode.querySelector("small") : null)) : null;
+    var domUnit = unitEl ? (unitEl.textContent || "KB/s").trim() : "KB/s";
+    if (parsedDom > 0 && rawNum) {
+      return { v: rawNum, u: domUnit || "KB/s" };
+    }
+    var realKbps = parseSpeedKbps(valId);
+    if (realKbps >= 1024) {
+      return { v: (realKbps / 1024).toFixed(1), u: "MB/s" };
+    }
+    return { v: realKbps.toFixed(1), u: "KB/s" };
   }
 
   function buildSparkPath(arr, w, h) {
@@ -660,7 +683,9 @@ var HAS_NAV_FOOTER = !0,
     if (spUl) spUl.innerHTML = '<path d="' + buildSparkPath(ulHist, 220, 28) + '" fill="none" stroke="#8b5cf6" stroke-width="1.8" stroke-linecap="round"/>';
     if (trSum) {
       var idx = hoverIdx >= 0 && hoverIdx < dlHist.length ? hoverIdx : dlHist.length - 1;
-      trSum.textContent = "↓ " + Math.round(dlHist[idx]) + " · ↑ " + Math.round(ulHist[idx]) + " KB/s";
+      var dlShow = dlHist[idx] < 10 && dlHist[idx] > 0 ? dlHist[idx].toFixed(1) : String(Math.round(dlHist[idx]));
+      var ulShow = ulHist[idx] < 10 && ulHist[idx] > 0 ? ulHist[idx].toFixed(1) : String(Math.round(ulHist[idx]));
+      trSum.textContent = "↓ " + dlShow + " · ↑ " + ulShow + " KB/s";
     }
 
     var devEl = document.getElementById("statusOnlineNumber");
@@ -673,7 +698,11 @@ var HAS_NAV_FOOTER = !0,
 
     var wanTypeEl = document.getElementById("wanType"), wanDurEl = document.getElementById("wanConnectTime");
     if (kpiType) kpiType.textContent = wanTypeEl && wanTypeEl.textContent.trim() ? wanTypeEl.textContent.trim() : "WAN";
-    if (kpiDur) kpiDur.textContent = wanDurEl && wanDurEl.textContent.trim() ? wanDurEl.textContent.trim() : "00:00";
+    var curDur = wanDurEl && wanDurEl.textContent.trim() ? wanDurEl.textContent.trim() : "";
+    if (curDur) cachedUptimeStr = curDur;
+    if (kpiDur) kpiDur.textContent = curDur || "00:00";
+    var mobUpEl = document.getElementById("f6MobUptime");
+    if (mobUpEl) mobUpEl.textContent = "· " + (cachedUptimeStr || ".74");
 
     var wanSt = document.getElementById("connectStatus"), wanMsg = document.getElementById("wan-connect-status");
     var lanIpEl = document.getElementById("lanIP"), macEl = document.getElementById("statusWanMAC"), verEl = document.getElementById("softVersion");
@@ -753,9 +782,10 @@ var HAS_NAV_FOOTER = !0,
 
     var stockOut = document.getElementById("loginout");
     var hasLogout = !!(stockOut && stockOut.style.display !== "none" && stockOut.className.indexOf("none") === -1);
-    var sbOut = document.getElementById("f6SbLogoutBtn"), topOut = document.getElementById("f6TopLogoutBtn");
+    var sbOut = document.getElementById("f6SbLogoutBtn"), topOut = document.getElementById("f6TopLogoutBtn"), mobOut = document.getElementById("f6MobLogoutBtn");
     if (sbOut) sbOut.style.display = hasLogout ? "inline-flex" : "none";
     if (topOut) topOut.style.display = hasLogout ? "inline-flex" : "none";
+    if (mobOut) mobOut.style.display = hasLogout ? "inline-flex" : "none";
 
     var topSave = document.getElementById("f6TopSaveBtn");
     var topCancel = document.getElementById("f6TopCancelBtn");
@@ -1095,10 +1125,13 @@ var HAS_NAV_FOOTER = !0,
         document.getElementById("f6RunSpeedBtn").onclick = function () {
           var pingEl = document.getElementById("f6SpPing"), dlEl = document.getElementById("f6SpDl"), ulEl = document.getElementById("f6SpUl");
           var t0 = performance.now();
-          xhrGet("goform/getStatus?random=" + Math.random(), function () {
+          xhrGet("goform/getStatus?random=" + Math.random() + "&modules=deviceStatistics", function (sdata) {
             var rtt = Math.max(1, Math.round(performance.now() - t0));
-            var liveDlMbps = Math.max(0.5, (parseSpeedKbps("statusDownSpeed") * 8 / 1000)).toFixed(1);
-            var liveUlMbps = Math.max(0.2, (parseSpeedKbps("statusUpSpeed") * 8 / 1000)).toFixed(1);
+            var st = (sdata && (sdata.deviceStastics || sdata.deviceStatistics)) || {};
+            if (st.statusDownSpeed != null) liveRealDlKbps = parseFloat(st.statusDownSpeed) || 0;
+            if (st.statusUpSpeed != null) liveRealUlKbps = parseFloat(st.statusUpSpeed) || 0;
+            var liveDlMbps = ((parseSpeedKbps("statusDownSpeed") * 8) / 1024).toFixed(2);
+            var liveUlMbps = ((parseSpeedKbps("statusUpSpeed") * 8) / 1024).toFixed(2);
             if (pingEl) pingEl.textContent = rtt + " ms";
             if (dlEl) dlEl.textContent = liveDlMbps + " Mbps";
             if (ulEl) ulEl.textContent = liveUlMbps + " Mbps";
@@ -1122,9 +1155,18 @@ var HAS_NAV_FOOTER = !0,
           if (dlBtn) dlBtn.onclick = function () { downloadSvg(svgMarkup, ssid.replace(/\W+/g, "_") + "_wifi_qr.svg"); };
         });
 
+        var pollRealSpeedAndClients = function (skipSample) {
+          xhrGet("goform/getStatus?random=" + Math.random() + "&modules=deviceStatistics", function (sdata) {
+            var st = (sdata && (sdata.deviceStastics || sdata.deviceStatistics)) || {};
+            if (st.statusDownSpeed != null) liveRealDlKbps = parseFloat(st.statusDownSpeed) || 0;
+            if (st.statusUpSpeed != null) liveRealUlKbps = parseFloat(st.statusUpSpeed) || 0;
+            renderStatusWidgets(skipSample);
+          });
+        };
+
         xhrGet("goform/getQos?random=" + Math.random() + "&modules=onlineList", function (d) {
           if (d && d.onlineList) cachedClients = d.onlineList;
-          renderStatusWidgets(true);
+          pollRealSpeedAndClients(true);
         });
 
         if (mapTimer) clearInterval(mapTimer);
@@ -1134,14 +1176,14 @@ var HAS_NAV_FOOTER = !0,
             if (d && d.onlineList) cachedClients = d.onlineList;
             renderStatusWidgets(true);
           });
-        }, 6000);
+        }, 4000);
 
         if (statusTimer) clearInterval(statusTimer);
-        setTimeout(function () { renderStatusWidgets(false); }, 300);
+        setTimeout(function () { pollRealSpeedAndClients(false); }, 350);
         statusTimer = setInterval(function () {
           if (!document.getElementById("f6TrafficSvg")) { clearInterval(statusTimer); statusTimer = null; return; }
-          renderStatusWidgets(false);
-        }, 1500);
+          pollRealSpeedAndClients(false);
+        }, 2000);
       }
     }
 
@@ -1389,10 +1431,16 @@ var HAS_NAV_FOOTER = !0,
         var rList = qosList.querySelectorAll("tr");
         var bTable = document.getElementById("qosListAccess");
         var bList = bTable ? bTable.querySelectorAll("tr") : [];
-        var onCnt = rList.length, blkCnt = 0;
+        var onCnt = 0, blkCnt = 0;
+        for (var ri = 0; ri < rList.length; ri++) {
+          var rTr = rList[ri];
+          if (rTr && !rTr.querySelector(".no-device") && rTr.querySelector(".deviceName, input.setDeviceName")) {
+            onCnt++;
+          }
+        }
         for (var bi = 0; bi < bList.length; bi++) {
           var tr = bList[bi];
-          if (tr && tr.style.display !== "none" && tr.querySelector("td") && !tr.querySelector(".dataTables_empty") && (tr.textContent || "").trim() && tr.querySelectorAll("td").length > 1) {
+          if (tr && !tr.querySelector(".no-device") && tr.querySelector("[data-mac], .del")) {
             blkCnt++;
           }
         }
@@ -1897,16 +1945,17 @@ var HAS_NAV_FOOTER = !0,
       document.getElementById("f6TopLogoutBtn").onclick = function () { var so = document.getElementById("loginout"); if (so) so.click(); };
     }
 
-    // 4. Mobile Bottom Nav & More Sheet
+    // 4. Mobile Bottom Nav & More Sheet (matching Web Preview MobileBottomNav)
     if (!document.getElementById("f6MobileNav")) {
       var bar = document.createElement("nav");
       bar.id = "f6MobileNav";
+      bar.setAttribute("aria-label", "Mobile router navigation");
       var tabs = [
-        { id: "status", label: tr("Status"), icon: NAV_ICONS.status },
-        { id: "network", label: tr("Internet"), icon: NAV_ICONS.network },
+        { id: "status", label: bn ? "ড্যাশবোর্ড" : "Home", icon: NAV_ICONS.status },
+        { id: "network", label: bn ? "ইন্টারনেট" : "Internet", icon: NAV_ICONS.network },
         { id: "wireless", label: "Wi-Fi", icon: NAV_ICONS.wireless },
-        { id: "net-control", label: "QoS", icon: NAV_ICONS["net-control"] },
-        { id: "__more__", label: tr("More"), icon: ic('<circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/>', 16) }
+        { id: "net-control", label: bn ? "QoS গতি" : "QoS", icon: NAV_ICONS["net-control"] },
+        { id: "__more__", label: bn ? "আরও" : "More", icon: ic('<circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/><circle cx="5" cy="12" r="1.5"/>', 16) }
       ];
       var mHtml = "";
       for (var t = 0; t < tabs.length; t++) mHtml += '<button type="button" class="f6-mnav-btn" data-menu="' + tabs[t].id + '">' + tabs[t].icon + "<span>" + escHtml(tabs[t].label) + "</span></button>";
@@ -1915,30 +1964,78 @@ var HAS_NAV_FOOTER = !0,
 
       var sheet = document.createElement("div");
       sheet.id = "f6MobileSheet";
+      var radioIcon = ic('<path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5M19.1 4.9c3.9 3.9 3.9 10.3 0 14.2M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><circle cx="12" cy="12" r="2"/>', 16);
+      var logoutIcon = ic('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>', 12);
+      var closeIcon = ic('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', 16);
+      var wandIcon = ic('<path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72Z"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/>', 14);
+      var rebootIcon = ic('<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>', 14);
       var extras = [
-        { id: "userManage", label: tr("User Management") },
-        { id: "parental-controls", label: tr("Parental Controls") },
-        { id: "advanced", label: tr("Advanced") },
-        { id: "ipv6", label: "IPv6" },
-        { id: "system", label: tr("Administration") }
+        { id: "network", rep: true, label: bn ? "ওয়্যারলেস রিপিটার" : "Wireless Repeating", icon: radioIcon },
+        { id: "userManage", label: tr("User Management"), icon: NAV_ICONS.userManage },
+        { id: "parental-controls", label: tr("Parental Controls"), icon: NAV_ICONS["parental-controls"] },
+        { id: "advanced", label: tr("Advanced"), icon: NAV_ICONS.advanced },
+        { id: "ipv6", label: "IPv6", icon: NAV_ICONS.ipv6 },
+        { id: "system", label: tr("Administration"), icon: NAV_ICONS.system }
       ];
-      var sHtml = '<div class="f6-msheet-box"><div class="f6-lbl-row"><span class="f6-sec-title"><span class="f6-accent-bar"></span><strong>Tenda F6 Menu</strong></span>' + makeLangSegHtml() + '</div><div class="f6-grid-2">';
-      for (var e = 0; e < extras.length; e++) sHtml += '<button type="button" class="f6-btn-ghost" data-menu="' + extras[e].id + '">' + escHtml(extras[e].label) + "</button>";
-      sHtml += "</div></div>";
+      var gridHtml = '<div class="f6-msheet-grid">';
+      for (var e = 0; e < extras.length; e++) {
+        gridHtml += '<button type="button" class="f6-msheet-item" data-menu="' + extras[e].id + '"' + (extras[e].rep ? ' data-repeating="1"' : "") + ">" + extras[e].icon + "<span>" + escHtml(extras[e].label) + "</span></button>";
+      }
+      gridHtml += "</div>";
+
+      var sHtml =
+        '<div class="f6-msheet-box" role="dialog" aria-label="' + escHtml(bn ? "আরও নেটওয়ার্ক সেটিংস" : "More router settings") + '">' +
+        '<div class="f6-msheet-head">' +
+        '<div class="f6-msheet-status"><span id="f6MobDot" class="f6-msheet-dot"></span><span>' + escHtml(bn ? "রাউটার অনলাইন" : "Router Online") + '</span><span id="f6MobUptime" class="f6-mono f6-msheet-meta">· ' + escHtml(cachedUptimeStr || ".74") + "</span></div>" +
+        '<div class="f6-msheet-head-actions">' +
+        '<button type="button" id="f6MobLogoutBtn" class="f6-msheet-logout">' + logoutIcon + "<span>" + escHtml(tr("Logout")) + "</span></button>" +
+        '<button type="button" id="f6MobCloseBtn" class="f6-msheet-close" aria-label="Close menu">' + closeIcon + "</button>" +
+        "</div></div>" +
+        gridHtml +
+        '<div class="f6-msheet-foot">' +
+        '<button type="button" id="f6MobWizardBtn" class="f6-msheet-wiz">' + wandIcon + "<span>" + escHtml(bn ? "কুইক সেটআপ" : "Quick Setup") + "</span></button>" +
+        makeLangSegHtml() +
+        '<button type="button" id="f6MobRebootBtn" class="f6-msheet-reboot">' + rebootIcon + "<span>" + escHtml(tr("Reboot")) + "</span></button>" +
+        "</div></div>";
       sheet.innerHTML = sHtml;
       document.body.appendChild(sheet);
       bindControls(sheet);
 
+      var lastViaRepeating = false;
+
       function syncMobActive() {
         var act = iframeEl ? iframeEl.getAttribute("data-active") || "status" : "status";
+        if (act !== "network") lastViaRepeating = false;
+        var isOpen = sheet.classList.contains("open");
         var btns = bar.querySelectorAll(".f6-mnav-btn"), hit = false;
         for (var i = 0; i < btns.length; i++) {
           var mid = btns[i].getAttribute("data-menu");
-          if (mid === act) { btns[i].classList.add("active"); hit = true; }
+          if (mid === "__more__") continue;
+          var isMatch = (mid === act) && !(mid === "network" && lastViaRepeating);
+          if (isMatch) hit = true;
+          if (isMatch && !isOpen) btns[i].classList.add("active");
           else btns[i].classList.remove("active");
         }
         var moreB = bar.querySelector('[data-menu="__more__"]');
-        if (moreB) { if (!hit) moreB.classList.add("active"); else moreB.classList.remove("active"); }
+        if (moreB) {
+          moreB.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          if (isOpen || !hit) moreB.classList.add("active");
+          else moreB.classList.remove("active");
+        }
+        var sItems = sheet.querySelectorAll(".f6-msheet-item");
+        for (var j = 0; j < sItems.length; j++) {
+          var smid = sItems[j].getAttribute("data-menu");
+          var isRepItem = sItems[j].getAttribute("data-repeating") === "1";
+          var itemActive = isRepItem ? (act === "network" && lastViaRepeating) : (!lastViaRepeating && smid === act);
+          if (itemActive) sItems[j].classList.add("active");
+          else sItems[j].classList.remove("active");
+        }
+        var dot = document.getElementById("f6MobDot");
+        var pausedNow = false;
+        try { pausedNow = localStorage.getItem(PAUSE_KEY) === "1"; } catch (e) {}
+        if (dot) dot.className = "f6-msheet-dot" + (pausedNow ? " paused" : "");
+        var upEl = document.getElementById("f6MobUptime");
+        if (upEl) upEl.textContent = "· " + (cachedUptimeStr || ".74");
       }
 
       bar.onclick = function (ev) {
@@ -1946,15 +2043,43 @@ var HAS_NAV_FOOTER = !0,
         if (!btn) return;
         var mid = btn.getAttribute("data-menu");
         if (mid === "__more__") { sheet.classList.toggle("open"); syncMobActive(); return; }
+        lastViaRepeating = false;
         sheet.classList.remove("open");
         if (window.mainLogic) window.mainLogic.changeMenu(mid);
+        syncMobActive();
       };
       sheet.onclick = function (ev) {
-        if (ev.target === sheet) { sheet.classList.remove("open"); return; }
+        if (ev.target === sheet) { sheet.classList.remove("open"); syncMobActive(); return; }
         var btn = ev.target.closest ? ev.target.closest("[data-menu]") : null;
         if (!btn) return;
+        lastViaRepeating = btn.getAttribute("data-repeating") === "1";
         sheet.classList.remove("open");
         if (window.mainLogic) window.mainLogic.changeMenu(btn.getAttribute("data-menu"));
+        if (lastViaRepeating) setTimeout(function () { window.scrollTo({ top: 0, behavior: "smooth" }); }, 150);
+        syncMobActive();
+      };
+      var mobCloseBtn = document.getElementById("f6MobCloseBtn");
+      if (mobCloseBtn) mobCloseBtn.onclick = function () { sheet.classList.remove("open"); syncMobActive(); };
+      var mobLogoutBtn = document.getElementById("f6MobLogoutBtn");
+      if (mobLogoutBtn) mobLogoutBtn.onclick = function () {
+        sheet.classList.remove("open");
+        syncMobActive();
+        var so = document.getElementById("loginout");
+        if (so) so.click();
+      };
+      var mobWizBtn = document.getElementById("f6MobWizardBtn");
+      if (mobWizBtn) mobWizBtn.onclick = function () {
+        sheet.classList.remove("open");
+        syncMobActive();
+        var wb = document.getElementById("f6QuickSetupBtn");
+        if (wb) wb.click();
+      };
+      var mobRebootBtn = document.getElementById("f6MobRebootBtn");
+      if (mobRebootBtn) mobRebootBtn.onclick = function () {
+        sheet.classList.remove("open");
+        syncMobActive();
+        var rb = document.getElementById("f6SbRebootBtn");
+        if (rb) rb.click();
       };
 
       syncTopBarMeta();

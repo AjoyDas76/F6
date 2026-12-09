@@ -23,6 +23,8 @@ interface AdministrationViewProps {
   onDiscard: () => void;
   onNotify: (msg: string) => void;
   onUpdateAdminPassword: (nextPassword: string) => void;
+  demoProtected?: boolean;
+  onRequestPurchase?: () => void;
 }
 
 interface BinAnalysis {
@@ -112,6 +114,8 @@ export function AdministrationView({
   onDiscard,
   onNotify,
   onUpdateAdminPassword,
+  demoProtected = false,
+  onRequestPurchase,
 }: AdministrationViewProps) {
   const admin = config.administration;
   const spec = HARDWARE_SPECS[config.hardwareRevision];
@@ -339,27 +343,38 @@ export function AdministrationView({
             </div>
             <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
               {isBn
-                ? 'আসল V12.02.01.74_multi_US ফাইলের ১২টি HTML পেজ ও CSS সম্পূর্ণ নতুন করে ওয়েব প্রিভিউ ডিজাইনে রূপান্তর করা হয়েছে (লেফট সাইডবার, টপবার, ৬-রো স্ট্যাটাস ড্যাশবোর্ড, অরবিটাল লগইন, গেমার মোড, শিল্ড, চ্যানেল অ্যানালাইজার, ডিভাইস অ্যালিয়াস ও আইকন এডিটর, বাংলা ভাষা ও Wi-Fi QR)। RTK0 ~CRC32 (0xf09811b8), cs6c Sum16 ও LZMA যাচাইকৃত।'
-                : 'Built from V12.02.01.74_multi_US with all 12 HTML pages & CSS rebuilt to match this Web Preview (Sidebar, TopBar, 6-row Status dashboard, Orbital Login, Gamer Mode, Shield, Channel Analyzer, Alias & Icon editor, Bengali & Wi-Fi QR) with zero stock Bootstrap remaining. RTK0 ~CRC32 (0xf09811b8), cs6c Sum16 (0x0000), explicit LZMA size (3,063,752 B), and trailing NUL bytes verified.'}
+                ? 'আসল V12.02.01.74_multi_US ফাইলের ১২টি HTML পেজ ও CSS সম্পূর্ণ নতুন করে ওয়েব প্রিভিউ ডিজাইনে রূপান্তর করা হয়েছে (লেফট সাইডবার, টপবার, ৬-রো স্ট্যাটাস ড্যাশবোর্ড, অরবিটাল লগইন, গেমার মোড, শিল্ড, চ্যানেল অ্যানালাইজার, ডিভাইস অ্যালিয়াস ও আইকন এডিটর, বাংলা ভাষা ও Wi-Fi QR)। RTK0 ~CRC32 (0xb67183bb), cs6c Sum16 ও LZMA যাচাইকৃত।'
+                : 'Built from V12.02.01.74_multi_US with all 12 HTML pages & CSS rebuilt to match this Web Preview (Sidebar, TopBar, 6-row Status dashboard, Orbital Login, Gamer Mode, Shield, Channel Analyzer, Alias & Icon editor, Bengali & Wi-Fi QR) with zero stock Bootstrap remaining. RTK0 ~CRC32 (0xb67183bb), cs6c Sum16 (0x0000), explicit LZMA size (3,063,752 B), and trailing NUL bytes verified.'}
             </p>
           </div>
-          <button
-            type="button"
-            onClick={handleDownloadPatchedBin}
-            disabled={downloadingBin}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-600 hover:bg-teal-500 dark:bg-teal-500 dark:hover:bg-teal-400 px-4 py-2.5 text-xs font-semibold text-white dark:text-slate-950 whitespace-nowrap shadow-sm disabled:opacity-60"
-          >
-            <Download className="h-4 w-4" />
-            <span>
-              {downloadingBin
-                ? isBn
-                  ? 'যাচাই ও ডাউনলোড হচ্ছে...'
-                  : 'Verifying & Downloading...'
-                : isBn
-                ? 'প্যাচড .bin ডাউনলোড'
-                : 'Download Patched .bin'}
-            </span>
-          </button>
+          {demoProtected ? (
+            <button
+              type="button"
+              onClick={() => onRequestPurchase?.()}
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-600 hover:bg-teal-500 dark:bg-teal-500 dark:hover:bg-teal-400 px-4 py-2.5 text-xs font-semibold text-white dark:text-slate-950 whitespace-nowrap shadow-sm"
+            >
+              <Download className="h-4 w-4" />
+              <span>{isBn ? 'লাইসেন্স ও .bin নিন' : 'Get Flash-Ready .bin'}</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={handleDownloadPatchedBin}
+              disabled={downloadingBin}
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-600 hover:bg-teal-500 dark:bg-teal-500 dark:hover:bg-teal-400 px-4 py-2.5 text-xs font-semibold text-white dark:text-slate-950 whitespace-nowrap shadow-sm disabled:opacity-60"
+            >
+              <Download className="h-4 w-4" />
+              <span>
+                {downloadingBin
+                  ? isBn
+                    ? 'যাচাই ও ডাউনলোড হচ্ছে...'
+                    : 'Verifying & Downloading...'
+                  : isBn
+                  ? 'প্যাচড .bin ডাউনলোড'
+                  : 'Download Patched .bin'}
+              </span>
+            </button>
+          )}
         </div>
 
         <label className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 dark:border-teal-500/30 bg-slate-50/70 dark:bg-[#070C0F] px-5 py-5 text-center cursor-pointer hover:border-teal-500 transition-colors">

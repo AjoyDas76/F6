@@ -28,6 +28,8 @@ interface MobileBottomNavProps {
   onRequestReboot: () => void;
   onLogout: () => void;
   t: Translations;
+  moreOpen?: boolean;
+  onMoreOpenChange?: (open: boolean) => void;
 }
 
 function formatShortUptime(sec: number): string {
@@ -50,8 +52,19 @@ export function MobileBottomNav({
   onRequestReboot,
   onLogout,
   t,
+  moreOpen: controlledMoreOpen,
+  onMoreOpenChange,
 }: MobileBottomNavProps) {
-  const [moreOpen, setMoreOpen] = useState(false);
+  const [internalMoreOpen, setInternalMoreOpen] = useState(false);
+  const moreOpen = controlledMoreOpen ?? internalMoreOpen;
+  const setMoreOpen = (next: boolean | ((prev: boolean) => boolean)) => {
+    const resolved = typeof next === 'function' ? next(moreOpen) : next;
+    if (onMoreOpenChange) {
+      onMoreOpenChange(resolved);
+    } else {
+      setInternalMoreOpen(resolved);
+    }
+  };
   const isBn = lang === 'bn';
 
   const primaryTabs: {
